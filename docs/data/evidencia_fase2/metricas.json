@@ -1,0 +1,2462 @@
+{
+  "preprocesamiento": {
+    "corte": "fase1-2026-09-01",
+    "fecha_corte": "2026-09-01",
+    "insumos_sha256": {
+      "canticos.csv": "a2d3cdac9f5bdb0f821edcc65083d9d14cdf60d263a658cb6d7b8b9b7f6b7183",
+      "clubes.csv": "2b4e60e8c206a65caf679c81cd8ab6ad90a5d403397dcf2d1dd49b728c813061",
+      "decisiones_revision_fase2.csv": "7649739777406282471e39f9d8cfddcff956d847a0d2948557e4b4366198188b"
+    },
+    "nltk_version": "3.9.2",
+    "nltk_data_revision": "550b6625bcef1f2abff2ff770a5a0d272c9c6b2a",
+    "nltk_stopwords_zip_sha256": "48c0e52d8b52546e827f53761fb30300c0ab94f70660d28bd65ba0a86270946b",
+    "stopwords_es": 313,
+    "negaciones_protegidas": [
+      "jamas",
+      "jamás",
+      "ni",
+      "no",
+      "nunca",
+      "sin",
+      "tampoco"
+    ],
+    "adquiridos": 600,
+    "excluidos": 34,
+    "preparados": 566,
+    "columnas_corpus": 60,
+    "clubes_universo": 20,
+    "clubes_con_textos": 17,
+    "decisiones": 57,
+    "decisiones_por_accion": {
+      "conservar_uno": 33,
+      "conservar_ambos": 2,
+      "segmentacion_correcta": 18,
+      "confirmar_club": 3,
+      "reasignar_club": 1
+    },
+    "decisiones_por_tipo": {
+      "similitud": 35,
+      "segmentacion": 18,
+      "asociacion": 4
+    },
+    "incluidos_revisados": 54,
+    "fuentes_adquiridas": {
+      "Barrabrava.net": 388,
+      "FanChants": 176,
+      "Blog Attake Massivo Pasto & La Banda Tricolor": 18,
+      "Fortaleza Leoparda (4mg)": 18
+    },
+    "reasignaciones": [
+      {
+        "cantico_id": "CAN0352",
+        "club_id_original": "CLU014",
+        "club_id": "CLU008",
+        "revision_ids_aplicadas": "SIM-018 | ASO-CAN0352"
+      }
+    ],
+    "marcas_editoriales": {
+      "coro": 5,
+      "multiplicador": 17,
+      "bis": 23,
+      "repeticion": 84
+    },
+    "formas_censuradas": {
+      "c*gen": 1,
+      "h*evos": 2,
+      "j*der": 1,
+      "m*tar": 1,
+      "p***": 1,
+      "p*ta": 14,
+      "p*tas": 1,
+      "p*to": 4,
+      "put*de": 1,
+      "put*s": 1
+    },
+    "textos_con_marcas": 111,
+    "textos_normalizados": 130,
+    "aptos_inferencia": 566,
+    "controles": {
+      "conciliacion": true,
+      "revisiones_aplicadas": true,
+      "exclusiones_en_bitacora": true,
+      "identificadores_unicos": true,
+      "letra_original_inalterada": true,
+      "conteo_original_verificado": true,
+      "cierre_tokens_originales": true,
+      "texto_modelo_no_vacio_y_nfc": true,
+      "marcas_residuales": true,
+      "duplicados_canonicos_intra_club": true
+    },
+    "archivos": {
+      "corpus_preparado_fase2.csv": {
+        "filas": 566,
+        "columnas": 60,
+        "sha256": "7ef6e22c655dbacfd25936c6e65d6a8d9df3eba557bd3728267fafdae0c744b5"
+      },
+      "registros_excluidos_fase2.csv": {
+        "filas": 34,
+        "columnas": 6,
+        "sha256": "d86eee9c229c5e2a7d16d905bc1abb10de8b81b4b6a5d2231e2c1b5670ae2bf4"
+      },
+      "bitacora_aplicacion_decisiones_fase2.csv": {
+        "filas": 57,
+        "columnas": 10,
+        "sha256": "e53c6cdfff061e008c94dbff2630ae32f4823a803ec8f74158185b3a055a1247"
+      },
+      "clubes_contexto_fase2.csv": {
+        "filas": 20,
+        "columnas": 9,
+        "sha256": "27d41f6c947277c337d51a47a62914df29cc6fe4367528c6f55e7108ee996c97"
+      }
+    }
+  },
+  "totales": {
+    "n_tokens": 31221,
+    "n_tokens_lexicos": 17020,
+    "n_tokens_modelo": 31046,
+    "n_tokens_lexicos_filtrados": 16894,
+    "n_stopwords_nltk": 14730,
+    "n_stopwords_efectivas": 14098,
+    "n_negaciones_preservadas": 731,
+    "n_tokens_otros_excluidos": 103,
+    "n_tokens_marcadores_eliminados": 176,
+    "delta_tokens_equivalencias": 1,
+    "n_reemplazos_asterisco_aplicados": 27
+  },
+  "faltantes_corpus": [
+    {
+      "campo": "cantico_id",
+      "rol": "núcleo",
+      "tipo_leido": "str",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 566
+    },
+    {
+      "campo": "club_id",
+      "rol": "núcleo",
+      "tipo_leido": "str",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 17
+    },
+    {
+      "campo": "equipo_mencionado_fuente",
+      "rol": "complementario",
+      "tipo_leido": "str",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 19
+    },
+    {
+      "campo": "titulo_referencia",
+      "rol": "núcleo",
+      "tipo_leido": "str",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 550
+    },
+    {
+      "campo": "letra_original",
+      "rol": "núcleo",
+      "tipo_leido": "str",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 566
+    },
+    {
+      "campo": "contexto_cantico",
+      "rol": "complementario",
+      "tipo_leido": "str",
+      "no_nulos": 5,
+      "faltantes": 561,
+      "faltantes_pct": 99.1166077739,
+      "distintos_no_nulos": 5
+    },
+    {
+      "campo": "referente_contextual",
+      "rol": "complementario",
+      "tipo_leido": "str",
+      "no_nulos": 5,
+      "faltantes": 561,
+      "faltantes_pct": 99.1166077739,
+      "distintos_no_nulos": 5
+    },
+    {
+      "campo": "fuente_contexto",
+      "rol": "complementario",
+      "tipo_leido": "str",
+      "no_nulos": 4,
+      "faltantes": 562,
+      "faltantes_pct": 99.2932862191,
+      "distintos_no_nulos": 4
+    },
+    {
+      "campo": "estado_contexto",
+      "rol": "complementario",
+      "tipo_leido": "str",
+      "no_nulos": 5,
+      "faltantes": 561,
+      "faltantes_pct": 99.1166077739,
+      "distintos_no_nulos": 2
+    },
+    {
+      "campo": "fuente",
+      "rol": "núcleo",
+      "tipo_leido": "str",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 4
+    },
+    {
+      "campo": "url",
+      "rol": "núcleo",
+      "tipo_leido": "str",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 566
+    },
+    {
+      "campo": "fecha_consulta",
+      "rol": "núcleo",
+      "tipo_leido": "str",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 1
+    },
+    {
+      "campo": "fecha_publicacion",
+      "rol": "complementario",
+      "tipo_leido": "float64",
+      "no_nulos": 139,
+      "faltantes": 427,
+      "faltantes_pct": 75.4416961131,
+      "distintos_no_nulos": 8
+    },
+    {
+      "campo": "metodo_adquisicion",
+      "rol": "núcleo",
+      "tipo_leido": "str",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 1
+    },
+    {
+      "campo": "numero_palabras",
+      "rol": "núcleo",
+      "tipo_leido": "int64",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 130
+    },
+    {
+      "campo": "estado_verificacion",
+      "rol": "complementario",
+      "tipo_leido": "str",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 4
+    },
+    {
+      "campo": "posible_similar_a",
+      "rol": "complementario",
+      "tipo_leido": "str",
+      "no_nulos": 37,
+      "faltantes": 529,
+      "faltantes_pct": 93.4628975265,
+      "distintos_no_nulos": 37
+    },
+    {
+      "campo": "revision_manual",
+      "rol": "complementario",
+      "tipo_leido": "str",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 2
+    },
+    {
+      "campo": "observacion_revision",
+      "rol": "complementario",
+      "tipo_leido": "str",
+      "no_nulos": 62,
+      "faltantes": 504,
+      "faltantes_pct": 89.0459363958,
+      "distintos_no_nulos": 49
+    },
+    {
+      "campo": "club_id_original",
+      "rol": "complementario",
+      "tipo_leido": "str",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 17
+    },
+    {
+      "campo": "revision_ids_aplicadas",
+      "rol": "complementario",
+      "tipo_leido": "str",
+      "no_nulos": 54,
+      "faltantes": 512,
+      "faltantes_pct": 90.4593639576,
+      "distintos_no_nulos": 53
+    },
+    {
+      "campo": "estado_curacion_fase2",
+      "rol": "complementario",
+      "tipo_leido": "str",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 2
+    },
+    {
+      "campo": "club_reasignado_fase2",
+      "rol": "complementario",
+      "tipo_leido": "bool",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 2
+    },
+    {
+      "campo": "nombre_corto",
+      "rol": "complementario",
+      "tipo_leido": "str",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 17
+    },
+    {
+      "campo": "ciudad_sede",
+      "rol": "complementario",
+      "tipo_leido": "str",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 13
+    },
+    {
+      "campo": "region",
+      "rol": "complementario",
+      "tipo_leido": "str",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 3
+    },
+    {
+      "campo": "titulos_liga_hasta_2026_I",
+      "rol": "complementario",
+      "tipo_leido": "int64",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 10
+    },
+    {
+      "campo": "promedio_asistencia_2025",
+      "rol": "complementario",
+      "tipo_leido": "float64",
+      "no_nulos": 554,
+      "faltantes": 12,
+      "faltantes_pct": 2.1201413428,
+      "distintos_no_nulos": 15
+    },
+    {
+      "campo": "seguidores_instagram",
+      "rol": "complementario",
+      "tipo_leido": "int64",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 17
+    },
+    {
+      "campo": "n_tokens",
+      "rol": "complementario",
+      "tipo_leido": "int64",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 130
+    },
+    {
+      "campo": "n_tipos",
+      "rol": "complementario",
+      "tipo_leido": "int64",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 80
+    },
+    {
+      "campo": "n_tokens_lexicos",
+      "rol": "complementario",
+      "tipo_leido": "int64",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 80
+    },
+    {
+      "campo": "proporcion_tokens_lexicos",
+      "rol": "complementario",
+      "tipo_leido": "float64",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 305
+    },
+    {
+      "campo": "ttr",
+      "rol": "complementario",
+      "tipo_leido": "float64",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 358
+    },
+    {
+      "campo": "mattr_25",
+      "rol": "complementario",
+      "tipo_leido": "float64",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 443
+    },
+    {
+      "campo": "n_caracteres",
+      "rol": "complementario",
+      "tipo_leido": "int64",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 359
+    },
+    {
+      "campo": "n_lineas",
+      "rol": "complementario",
+      "tipo_leido": "int64",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 32
+    },
+    {
+      "campo": "tokens_por_linea",
+      "rol": "complementario",
+      "tipo_leido": "float64",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 282
+    },
+    {
+      "campo": "proporcion_lineas_repetidas",
+      "rol": "complementario",
+      "tipo_leido": "float64",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 44
+    },
+    {
+      "campo": "exclamaciones_por_100_tokens",
+      "rol": "complementario",
+      "tipo_leido": "float64",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 85
+    },
+    {
+      "campo": "proporcion_tokens_mayusculas",
+      "rol": "complementario",
+      "tipo_leido": "float64",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 150
+    },
+    {
+      "campo": "alargamientos_por_1000_tokens",
+      "rol": "complementario",
+      "tipo_leido": "float64",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 74
+    },
+    {
+      "campo": "n_stopwords_nltk",
+      "rol": "complementario",
+      "tipo_leido": "int64",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 82
+    },
+    {
+      "campo": "n_stopwords_efectivas",
+      "rol": "complementario",
+      "tipo_leido": "int64",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 77
+    },
+    {
+      "campo": "n_negaciones_preservadas",
+      "rol": "complementario",
+      "tipo_leido": "int64",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 12
+    },
+    {
+      "campo": "n_tokens_otros_excluidos",
+      "rol": "complementario",
+      "tipo_leido": "int64",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 7
+    },
+    {
+      "campo": "proporcion_stopwords_nltk",
+      "rol": "complementario",
+      "tipo_leido": "float64",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 310
+    },
+    {
+      "campo": "proporcion_stopwords_efectivas",
+      "rol": "complementario",
+      "tipo_leido": "float64",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 304
+    },
+    {
+      "campo": "proporcion_negaciones",
+      "rol": "complementario",
+      "tipo_leido": "float64",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 154
+    },
+    {
+      "campo": "n_marcadores_editoriales",
+      "rol": "complementario",
+      "tipo_leido": "int64",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 5
+    },
+    {
+      "campo": "n_tokens_sin_marcadores",
+      "rol": "complementario",
+      "tipo_leido": "int64",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 126
+    },
+    {
+      "campo": "n_tokens_marcadores_eliminados",
+      "rol": "complementario",
+      "tipo_leido": "int64",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 5
+    },
+    {
+      "campo": "n_reemplazos_asterisco_aplicados",
+      "rol": "complementario",
+      "tipo_leido": "int64",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 5
+    },
+    {
+      "campo": "texto_modelo",
+      "rol": "complementario",
+      "tipo_leido": "str",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 566
+    },
+    {
+      "campo": "texto_lexico_filtrado",
+      "rol": "complementario",
+      "tipo_leido": "str",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 565
+    },
+    {
+      "campo": "n_tokens_modelo",
+      "rol": "complementario",
+      "tipo_leido": "int64",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 125
+    },
+    {
+      "campo": "delta_tokens_equivalencias",
+      "rol": "complementario",
+      "tipo_leido": "int64",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 2
+    },
+    {
+      "campo": "n_tokens_lexicos_filtrados",
+      "rol": "complementario",
+      "tipo_leido": "int64",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 80
+    },
+    {
+      "campo": "formas_asterisco_pendientes",
+      "rol": "complementario",
+      "tipo_leido": "float64",
+      "no_nulos": 0,
+      "faltantes": 566,
+      "faltantes_pct": 100.0,
+      "distintos_no_nulos": 0
+    },
+    {
+      "campo": "apto_inferencia",
+      "rol": "complementario",
+      "tipo_leido": "bool",
+      "no_nulos": 566,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 1
+    }
+  ],
+  "faltantes_catalogo": [
+    {
+      "campo": "club_id",
+      "rol": "núcleo",
+      "tipo_leido": "str",
+      "no_nulos": 20,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 20
+    },
+    {
+      "campo": "nombre_corto",
+      "rol": "núcleo",
+      "tipo_leido": "str",
+      "no_nulos": 20,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 20
+    },
+    {
+      "campo": "ciudad_sede",
+      "rol": "complementario",
+      "tipo_leido": "str",
+      "no_nulos": 20,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 15
+    },
+    {
+      "campo": "region",
+      "rol": "núcleo",
+      "tipo_leido": "str",
+      "no_nulos": 20,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 4
+    },
+    {
+      "campo": "titulos_liga_hasta_2026_I",
+      "rol": "complementario",
+      "tipo_leido": "int64",
+      "no_nulos": 20,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 10
+    },
+    {
+      "campo": "promedio_asistencia_2025",
+      "rol": "complementario",
+      "tipo_leido": "float64",
+      "no_nulos": 18,
+      "faltantes": 2,
+      "faltantes_pct": 10.0,
+      "distintos_no_nulos": 18
+    },
+    {
+      "campo": "seguidores_instagram",
+      "rol": "complementario",
+      "tipo_leido": "int64",
+      "no_nulos": 20,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 20
+    },
+    {
+      "campo": "n_textos_adquiridos",
+      "rol": "complementario",
+      "tipo_leido": "int64",
+      "no_nulos": 20,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 17
+    },
+    {
+      "campo": "n_textos",
+      "rol": "núcleo",
+      "tipo_leido": "int64",
+      "no_nulos": 20,
+      "faltantes": 0,
+      "faltantes_pct": 0.0,
+      "distintos_no_nulos": 17
+    }
+  ],
+  "descriptivos": [
+    {
+      "variable": "n_tokens",
+      "count": 566.0,
+      "mean": 55.1607773852,
+      "std": 44.5479232705,
+      "min": 4.0,
+      "10%": 16.0,
+      "25%": 28.0,
+      "50%": 46.0,
+      "75%": 71.0,
+      "90%": 95.5,
+      "95%": 119.0,
+      "99%": 189.05,
+      "max": 695.0,
+      "ceros": 0
+    },
+    {
+      "variable": "n_caracteres",
+      "count": 566.0,
+      "mean": 292.4911660777,
+      "std": 230.5760368542,
+      "min": 43.0,
+      "10%": 88.5,
+      "25%": 154.5,
+      "50%": 244.0,
+      "75%": 375.0,
+      "90%": 501.5,
+      "95%": 624.0,
+      "99%": 1032.4,
+      "max": 3596.0,
+      "ceros": 0
+    },
+    {
+      "variable": "n_lineas",
+      "count": 566.0,
+      "mean": 7.7120141343,
+      "std": 7.3782817272,
+      "min": 1.0,
+      "10%": 1.0,
+      "25%": 2.0,
+      "50%": 7.0,
+      "75%": 11.0,
+      "90%": 15.0,
+      "95%": 18.0,
+      "99%": 29.35,
+      "max": 109.0,
+      "ceros": 0
+    },
+    {
+      "variable": "tokens_por_linea",
+      "count": 566.0,
+      "mean": 13.257639461,
+      "std": 17.4519248582,
+      "min": 2.25,
+      "10%": 4.1339285714,
+      "25%": 5.1666666667,
+      "50%": 6.75,
+      "75%": 11.7875,
+      "90%": 28.5,
+      "95%": 45.75,
+      "99%": 92.7,
+      "max": 138.0,
+      "ceros": 0
+    },
+    {
+      "variable": "n_tipos",
+      "count": 566.0,
+      "mean": 34.9770318021,
+      "std": 22.5967615118,
+      "min": 1.0,
+      "10%": 11.0,
+      "25%": 19.0,
+      "50%": 33.0,
+      "75%": 48.0,
+      "90%": 60.0,
+      "95%": 69.0,
+      "99%": 82.1,
+      "max": 322.0,
+      "ceros": 0
+    },
+    {
+      "variable": "n_tokens_lexicos",
+      "count": 566.0,
+      "mean": 30.0706713781,
+      "std": 23.4298490942,
+      "min": 4.0,
+      "10%": 10.0,
+      "25%": 16.0,
+      "50%": 25.0,
+      "75%": 39.0,
+      "90%": 51.5,
+      "95%": 60.0,
+      "99%": 105.05,
+      "max": 374.0,
+      "ceros": 0
+    },
+    {
+      "variable": "proporcion_tokens_lexicos",
+      "count": 566.0,
+      "mean": 0.5715964122,
+      "std": 0.1214556102,
+      "min": 0.3157894737,
+      "10%": 0.4503521127,
+      "25%": 0.5,
+      "50%": 0.5454545455,
+      "75%": 0.6153846154,
+      "90%": 0.7058823529,
+      "95%": 0.8125,
+      "99%": 1.0,
+      "max": 1.0,
+      "ceros": 0
+    },
+    {
+      "variable": "ttr",
+      "count": 566.0,
+      "mean": 0.6783760116,
+      "std": 0.1790871959,
+      "min": 0.0833333333,
+      "10%": 0.4166666667,
+      "25%": 0.6169117647,
+      "50%": 0.7152509653,
+      "75%": 0.7959183673,
+      "90%": 0.8666666667,
+      "95%": 0.9047619048,
+      "99%": 0.9759259259,
+      "max": 1.0,
+      "ceros": 0
+    },
+    {
+      "variable": "mattr_25",
+      "count": 566.0,
+      "mean": 0.7902471959,
+      "std": 0.15699235,
+      "min": 0.14,
+      "10%": 0.5685714286,
+      "25%": 0.76,
+      "50%": 0.84,
+      "75%": 0.8845726496,
+      "90%": 0.9167117117,
+      "95%": 0.9382211538,
+      "99%": 0.9982666667,
+      "max": 1.0,
+      "ceros": 0
+    },
+    {
+      "variable": "proporcion_lineas_repetidas",
+      "count": 566.0,
+      "mean": 0.0655535534,
+      "std": 0.1699930869,
+      "min": 0.0,
+      "10%": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.0,
+      "90%": 0.25,
+      "95%": 0.5,
+      "99%": 0.75,
+      "max": 0.875,
+      "ceros": 446
+    },
+    {
+      "variable": "exclamaciones_por_100_tokens",
+      "count": 566.0,
+      "mean": 4.1213625744,
+      "std": 16.4993763728,
+      "min": 0.0,
+      "10%": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.0,
+      "90%": 8.8932806324,
+      "95%": 21.9298245614,
+      "99%": 60.5384615385,
+      "max": 200.0,
+      "ceros": 456
+    },
+    {
+      "variable": "proporcion_tokens_mayusculas",
+      "count": 566.0,
+      "mean": 0.0817545631,
+      "std": 0.2392605172,
+      "min": 0.0,
+      "10%": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.03125,
+      "90%": 0.1165311653,
+      "95%": 1.0,
+      "99%": 1.0,
+      "max": 1.0,
+      "ceros": 313
+    },
+    {
+      "variable": "alargamientos_por_1000_tokens",
+      "count": 566.0,
+      "mean": 11.7635657188,
+      "std": 36.4110494818,
+      "min": 0.0,
+      "10%": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.0,
+      "90%": 36.7003367003,
+      "95%": 82.5,
+      "99%": 206.0869565217,
+      "max": 285.7142857143,
+      "ceros": 467
+    },
+    {
+      "variable": "proporcion_stopwords_nltk",
+      "count": 566.0,
+      "mean": 0.4462735944,
+      "std": 0.1245967886,
+      "min": 0.0,
+      "10%": 0.3145604396,
+      "25%": 0.4,
+      "50%": 0.4701426025,
+      "75%": 0.5204958678,
+      "90%": 0.5714285714,
+      "95%": 0.5938003221,
+      "99%": 0.6468548387,
+      "max": 0.6842105263,
+      "ceros": 14
+    },
+    {
+      "variable": "proporcion_stopwords_efectivas",
+      "count": 566.0,
+      "mean": 0.4258984579,
+      "std": 0.120259298,
+      "min": 0.0,
+      "10%": 0.2941176471,
+      "25%": 0.3818681319,
+      "50%": 0.45,
+      "75%": 0.5,
+      "90%": 0.5473751601,
+      "95%": 0.5665620798,
+      "99%": 0.6288957688,
+      "max": 0.6666666667,
+      "ceros": 14
+    },
+    {
+      "variable": "proporcion_negaciones",
+      "count": 566.0,
+      "mean": 0.0232338081,
+      "std": 0.0308596425,
+      "min": 0.0,
+      "10%": 0.0,
+      "25%": 0.0,
+      "50%": 0.0163934426,
+      "75%": 0.0384615385,
+      "90%": 0.0572552448,
+      "95%": 0.0719808542,
+      "99%": 0.1250816993,
+      "max": 0.2666666667,
+      "ceros": 245
+    },
+    {
+      "variable": "n_tokens_modelo",
+      "count": 566.0,
+      "mean": 54.851590106,
+      "std": 44.6269400276,
+      "min": 4.0,
+      "10%": 15.0,
+      "25%": 28.0,
+      "50%": 46.0,
+      "75%": 71.0,
+      "90%": 95.0,
+      "95%": 118.25,
+      "99%": 188.7,
+      "max": 695.0,
+      "ceros": 0
+    },
+    {
+      "variable": "n_tokens_lexicos_filtrados",
+      "count": 566.0,
+      "mean": 29.8480565371,
+      "std": 23.4404133606,
+      "min": 3.0,
+      "10%": 10.0,
+      "25%": 16.0,
+      "50%": 25.0,
+      "75%": 39.0,
+      "90%": 51.0,
+      "95%": 60.0,
+      "99%": 105.05,
+      "max": 374.0,
+      "ceros": 0
+    }
+  ],
+  "longitud_extremos": {
+    "regla_superior": 135.5,
+    "n_sobre_regla": 18,
+    "cinco_mas_cortos": [
+      {
+        "cantico_id": "CAN0160",
+        "n_tokens": 4,
+        "nombre_corto": "Atlético Nacional",
+        "fuente": "FanChants"
+      },
+      {
+        "cantico_id": "CAN0161",
+        "n_tokens": 4,
+        "nombre_corto": "Atlético Nacional",
+        "fuente": "FanChants"
+      },
+      {
+        "cantico_id": "CAN0537",
+        "n_tokens": 5,
+        "nombre_corto": "Millonarios FC",
+        "fuente": "FanChants"
+      },
+      {
+        "cantico_id": "CAN0205",
+        "n_tokens": 6,
+        "nombre_corto": "Deportivo Cali",
+        "fuente": "FanChants"
+      },
+      {
+        "cantico_id": "CAN0164",
+        "n_tokens": 7,
+        "nombre_corto": "Atlético Nacional",
+        "fuente": "FanChants"
+      }
+    ],
+    "cinco_mas_largos": [
+      {
+        "cantico_id": "CAN0018",
+        "n_tokens": 695,
+        "nombre_corto": "América de Cali",
+        "fuente": "Barrabrava.net"
+      },
+      {
+        "cantico_id": "CAN0454",
+        "n_tokens": 224,
+        "nombre_corto": "Internacional de Bogotá",
+        "fuente": "Barrabrava.net"
+      },
+      {
+        "cantico_id": "CAN0486",
+        "n_tokens": 211,
+        "nombre_corto": "Junior FC",
+        "fuente": "Barrabrava.net"
+      },
+      {
+        "cantico_id": "CAN0125",
+        "n_tokens": 207,
+        "nombre_corto": "Atlético Nacional",
+        "fuente": "Barrabrava.net"
+      },
+      {
+        "cantico_id": "CAN0444",
+        "n_tokens": 204,
+        "nombre_corto": "Internacional de Bogotá",
+        "fuente": "Barrabrava.net"
+      }
+    ]
+  },
+  "por_club": [
+    {
+      "club_id": "CLU014",
+      "nombre_corto": "Independiente Santa Fe",
+      "ciudad_sede": "Bogotá",
+      "region": "Andina",
+      "titulos_liga_hasta_2026_I": 10,
+      "promedio_asistencia_2025": 17260.0,
+      "seguidores_instagram": 357000,
+      "n_textos_adquiridos": 124,
+      "n_textos": 105,
+      "tokens": 5384,
+      "n_fuentes": 2,
+      "tokens_mediana": 45.0,
+      "tokens_q25": 33.0,
+      "tokens_q75": 63.0,
+      "mattr_mediana": 0.8386206897,
+      "mattr_q25": 0.7733333333,
+      "mattr_q75": 0.8872727273,
+      "repeticion_mediana": 0.0,
+      "stopwords_mediana": 0.4736842105,
+      "mayusculas_mediana": 0.0,
+      "revisados": 19,
+      "participacion_pct": 18.5512367491
+    },
+    {
+      "club_id": "CLU006",
+      "nombre_corto": "Atlético Nacional",
+      "ciudad_sede": "Medellín",
+      "region": "Andina",
+      "titulos_liga_hasta_2026_I": 18,
+      "promedio_asistencia_2025": 29701.0,
+      "seguidores_instagram": 2000000,
+      "n_textos_adquiridos": 81,
+      "n_textos": 77,
+      "tokens": 3408,
+      "n_fuentes": 2,
+      "tokens_mediana": 38.0,
+      "tokens_q25": 19.0,
+      "tokens_q75": 58.0,
+      "mattr_mediana": 0.8021621622,
+      "mattr_q25": 0.625,
+      "mattr_q75": 0.87,
+      "repeticion_mediana": 0.0,
+      "stopwords_mediana": 0.4157303371,
+      "mayusculas_mediana": 0.0,
+      "revisados": 5,
+      "participacion_pct": 13.6042402827
+    },
+    {
+      "club_id": "CLU019",
+      "nombre_corto": "Millonarios FC",
+      "ciudad_sede": "Bogotá",
+      "region": "Andina",
+      "titulos_liga_hasta_2026_I": 16,
+      "promedio_asistencia_2025": 23395.0,
+      "seguidores_instagram": 932000,
+      "n_textos_adquiridos": 73,
+      "n_textos": 72,
+      "tokens": 3881,
+      "n_fuentes": 2,
+      "tokens_mediana": 45.5,
+      "tokens_q25": 33.75,
+      "tokens_q75": 68.5,
+      "mattr_mediana": 0.8442641509,
+      "mattr_q25": 0.7932026144,
+      "mattr_q75": 0.8958110517,
+      "repeticion_mediana": 0.0,
+      "stopwords_mediana": 0.4866102889,
+      "mayusculas_mediana": 0.0,
+      "revisados": 3,
+      "participacion_pct": 12.7208480565
+    },
+    {
+      "club_id": "CLU010",
+      "nombre_corto": "Independiente Medellín",
+      "ciudad_sede": "Medellín",
+      "region": "Andina",
+      "titulos_liga_hasta_2026_I": 6,
+      "promedio_asistencia_2025": 25194.0,
+      "seguidores_instagram": 437000,
+      "n_textos_adquiridos": 66,
+      "n_textos": 66,
+      "tokens": 3724,
+      "n_fuentes": 2,
+      "tokens_mediana": 49.5,
+      "tokens_q25": 25.0,
+      "tokens_q75": 81.5,
+      "mattr_mediana": 0.8578385093,
+      "mattr_q25": 0.8333333333,
+      "mattr_q75": 0.8880952381,
+      "repeticion_mediana": 0.0,
+      "stopwords_mediana": 0.4751522133,
+      "mayusculas_mediana": 0.0,
+      "revisados": 0,
+      "participacion_pct": 11.6607773852
+    },
+    {
+      "club_id": "CLU020",
+      "nombre_corto": "Once Caldas",
+      "ciudad_sede": "Manizales",
+      "region": "Andina",
+      "titulos_liga_hasta_2026_I": 4,
+      "promedio_asistencia_2025": 13486.0,
+      "seguidores_instagram": 180000,
+      "n_textos_adquiridos": 37,
+      "n_textos": 37,
+      "tokens": 2015,
+      "n_fuentes": 2,
+      "tokens_mediana": 56.0,
+      "tokens_q25": 27.0,
+      "tokens_q75": 80.0,
+      "mattr_mediana": 0.84,
+      "mattr_q25": 0.7625,
+      "mattr_q75": 0.8766666667,
+      "repeticion_mediana": 0.0,
+      "stopwords_mediana": 0.4761904762,
+      "mayusculas_mediana": 0.0128205128,
+      "revisados": 0,
+      "participacion_pct": 6.5371024735
+    },
+    {
+      "club_id": "CLU012",
+      "nombre_corto": "Deportes Tolima",
+      "ciudad_sede": "Ibagué",
+      "region": "Andina",
+      "titulos_liga_hasta_2026_I": 3,
+      "promedio_asistencia_2025": 9410.0,
+      "seguidores_instagram": 190000,
+      "n_textos_adquiridos": 39,
+      "n_textos": 34,
+      "tokens": 1398,
+      "n_fuentes": 2,
+      "tokens_mediana": 38.5,
+      "tokens_q25": 20.0,
+      "tokens_q75": 49.0,
+      "mattr_mediana": 0.815654478,
+      "mattr_q25": 0.6941883117,
+      "mattr_q75": 0.882032967,
+      "repeticion_mediana": 0.0,
+      "stopwords_mediana": 0.4817774936,
+      "mayusculas_mediana": 0.0,
+      "revisados": 5,
+      "participacion_pct": 6.0070671378
+    },
+    {
+      "club_id": "CLU017",
+      "nombre_corto": "Junior FC",
+      "ciudad_sede": "Barranquilla",
+      "region": "Caribe",
+      "titulos_liga_hasta_2026_I": 12,
+      "promedio_asistencia_2025": 16118.0,
+      "seguidores_instagram": 1000000,
+      "n_textos_adquiridos": 31,
+      "n_textos": 30,
+      "tokens": 2311,
+      "n_fuentes": 2,
+      "tokens_mediana": 72.5,
+      "tokens_q25": 51.5,
+      "tokens_q75": 92.0,
+      "mattr_mediana": 0.8607575758,
+      "mattr_q25": 0.8328330206,
+      "mattr_q75": 0.8991538462,
+      "repeticion_mediana": 0.0,
+      "stopwords_mediana": 0.4971910112,
+      "mayusculas_mediana": 0.0123747343,
+      "revisados": 1,
+      "participacion_pct": 5.3003533569
+    },
+    {
+      "club_id": "CLU004",
+      "nombre_corto": "Deportivo Pasto",
+      "ciudad_sede": "Pasto",
+      "region": "Pacífica",
+      "titulos_liga_hasta_2026_I": 1,
+      "promedio_asistencia_2025": 4975.0,
+      "seguidores_instagram": 75000,
+      "n_textos_adquiridos": 33,
+      "n_textos": 29,
+      "tokens": 1598,
+      "n_fuentes": 2,
+      "tokens_mediana": 48.0,
+      "tokens_q25": 44.0,
+      "tokens_q75": 65.0,
+      "mattr_mediana": 0.828,
+      "mattr_q25": 0.7826086957,
+      "mattr_q75": 0.8725,
+      "repeticion_mediana": 0.0,
+      "stopwords_mediana": 0.4583333333,
+      "mayusculas_mediana": 1.0,
+      "revisados": 18,
+      "participacion_pct": 5.1236749117
+    },
+    {
+      "club_id": "CLU005",
+      "nombre_corto": "Atlético Bucaramanga",
+      "ciudad_sede": "Bucaramanga",
+      "region": "Andina",
+      "titulos_liga_hasta_2026_I": 1,
+      "promedio_asistencia_2025": 13045.0,
+      "seguidores_instagram": 300000,
+      "n_textos_adquiridos": 28,
+      "n_textos": 28,
+      "tokens": 1376,
+      "n_fuentes": 2,
+      "tokens_mediana": 40.0,
+      "tokens_q25": 22.75,
+      "tokens_q75": 68.0,
+      "mattr_mediana": 0.8532967033,
+      "mattr_q25": 0.7904,
+      "mattr_q75": 0.8919512195,
+      "repeticion_mediana": 0.0,
+      "stopwords_mediana": 0.4907407407,
+      "mayusculas_mediana": 1.0,
+      "revisados": 0,
+      "participacion_pct": 4.9469964664
+    },
+    {
+      "club_id": "CLU009",
+      "nombre_corto": "Deportivo Cali",
+      "ciudad_sede": "Cali",
+      "region": "Pacífica",
+      "titulos_liga_hasta_2026_I": 10,
+      "promedio_asistencia_2025": 21393.0,
+      "seguidores_instagram": 475000,
+      "n_textos_adquiridos": 27,
+      "n_textos": 26,
+      "tokens": 957,
+      "n_fuentes": 2,
+      "tokens_mediana": 28.5,
+      "tokens_q25": 17.5,
+      "tokens_q75": 45.75,
+      "mattr_mediana": 0.8067279412,
+      "mattr_q25": 0.7242105263,
+      "mattr_q75": 0.8610559006,
+      "repeticion_mediana": 0.0,
+      "stopwords_mediana": 0.4436842105,
+      "mayusculas_mediana": 0.0,
+      "revisados": 1,
+      "participacion_pct": 4.593639576
+    },
+    {
+      "club_id": "CLU003",
+      "nombre_corto": "América de Cali",
+      "ciudad_sede": "Cali",
+      "region": "Pacífica",
+      "titulos_liga_hasta_2026_I": 15,
+      "promedio_asistencia_2025": 8689.0,
+      "seguidores_instagram": 929000,
+      "n_textos_adquiridos": 25,
+      "n_textos": 25,
+      "tokens": 2141,
+      "n_fuentes": 2,
+      "tokens_mediana": 59.0,
+      "tokens_q25": 36.0,
+      "tokens_q75": 75.0,
+      "mattr_mediana": 0.8413793103,
+      "mattr_q25": 0.7972093023,
+      "mattr_q75": 0.86,
+      "repeticion_mediana": 0.0,
+      "stopwords_mediana": 0.4748201439,
+      "mayusculas_mediana": 0.0,
+      "revisados": 1,
+      "participacion_pct": 4.4169611307
+    },
+    {
+      "club_id": "CLU015",
+      "nombre_corto": "Internacional de Bogotá",
+      "ciudad_sede": "Bogotá",
+      "region": "Andina",
+      "titulos_liga_hasta_2026_I": 0,
+      "promedio_asistencia_2025": 4285.0,
+      "seguidores_instagram": 150000,
+      "n_textos_adquiridos": 15,
+      "n_textos": 15,
+      "tokens": 1696,
+      "n_fuentes": 1,
+      "tokens_mediana": 92.0,
+      "tokens_q25": 64.0,
+      "tokens_q75": 164.0,
+      "mattr_mediana": 0.76,
+      "mattr_q25": 0.54,
+      "mattr_q75": 0.8266619048,
+      "repeticion_mediana": 0.75,
+      "stopwords_mediana": 0.4042553191,
+      "mayusculas_mediana": 0.0178571429,
+      "revisados": 0,
+      "participacion_pct": 2.6501766784
+    },
+    {
+      "club_id": "CLU008",
+      "nombre_corto": "Cúcuta Deportivo",
+      "ciudad_sede": "Cúcuta",
+      "region": "Andina",
+      "titulos_liga_hasta_2026_I": 1,
+      "promedio_asistencia_2025": null,
+      "seguidores_instagram": 140000,
+      "n_textos_adquiridos": 6,
+      "n_textos": 7,
+      "tokens": 548,
+      "n_fuentes": 1,
+      "tokens_mediana": 61.0,
+      "tokens_q25": 53.0,
+      "tokens_q75": 82.5,
+      "mattr_mediana": 0.8864,
+      "mattr_q25": 0.7588169208,
+      "mattr_q75": 0.9116964286,
+      "repeticion_mediana": 0.0,
+      "stopwords_mediana": 0.4754098361,
+      "mayusculas_mediana": 0.0125,
+      "revisados": 1,
+      "participacion_pct": 1.2367491166
+    },
+    {
+      "club_id": "CLU011",
+      "nombre_corto": "Deportivo Pereira",
+      "ciudad_sede": "Pereira",
+      "region": "Andina",
+      "titulos_liga_hasta_2026_I": 1,
+      "promedio_asistencia_2025": 13100.0,
+      "seguidores_instagram": 174000,
+      "n_textos_adquiridos": 5,
+      "n_textos": 5,
+      "tokens": 314,
+      "n_fuentes": 1,
+      "tokens_mediana": 65.0,
+      "tokens_q25": 50.0,
+      "tokens_q75": 67.0,
+      "mattr_mediana": 0.8138461538,
+      "mattr_q25": 0.8037209302,
+      "mattr_q75": 0.8809756098,
+      "repeticion_mediana": 0.1428571429,
+      "stopwords_mediana": 0.4626865672,
+      "mayusculas_mediana": 0.0,
+      "revisados": 0,
+      "participacion_pct": 0.8833922261
+    },
+    {
+      "club_id": "CLU016",
+      "nombre_corto": "Jaguares de Córdoba",
+      "ciudad_sede": "Montería",
+      "region": "Caribe",
+      "titulos_liga_hasta_2026_I": 0,
+      "promedio_asistencia_2025": null,
+      "seguidores_instagram": 89000,
+      "n_textos_adquiridos": 5,
+      "n_textos": 5,
+      "tokens": 151,
+      "n_fuentes": 1,
+      "tokens_mediana": 35.0,
+      "tokens_q25": 23.0,
+      "tokens_q75": 39.0,
+      "mattr_mediana": 0.8666666667,
+      "mattr_q25": 0.848,
+      "mattr_q75": 0.88,
+      "repeticion_mediana": 0.0,
+      "stopwords_mediana": 0.4347826087,
+      "mayusculas_mediana": 0.0,
+      "revisados": 0,
+      "participacion_pct": 0.8833922261
+    },
+    {
+      "club_id": "CLU007",
+      "nombre_corto": "Boyacá Chicó",
+      "ciudad_sede": "Tunja",
+      "region": "Andina",
+      "titulos_liga_hasta_2026_I": 1,
+      "promedio_asistencia_2025": 1600.0,
+      "seguidores_instagram": 46000,
+      "n_textos_adquiridos": 4,
+      "n_textos": 4,
+      "tokens": 271,
+      "n_fuentes": 1,
+      "tokens_mediana": 70.5,
+      "tokens_q25": 65.0,
+      "tokens_q75": 73.25,
+      "mattr_mediana": 0.44,
+      "mattr_q25": 0.38,
+      "mattr_q75": 0.5365957447,
+      "repeticion_mediana": 0.8,
+      "stopwords_mediana": 0.4320925553,
+      "mayusculas_mediana": 0.0211267606,
+      "revisados": 0,
+      "participacion_pct": 0.7067137809
+    },
+    {
+      "club_id": "CLU002",
+      "nombre_corto": "Alianza Valledupar",
+      "ciudad_sede": "Valledupar",
+      "region": "Caribe",
+      "titulos_liga_hasta_2026_I": 0,
+      "promedio_asistencia_2025": 4650.0,
+      "seguidores_instagram": 44000,
+      "n_textos_adquiridos": 1,
+      "n_textos": 1,
+      "tokens": 48,
+      "n_fuentes": 1,
+      "tokens_mediana": 48.0,
+      "tokens_q25": 48.0,
+      "tokens_q75": 48.0,
+      "mattr_mediana": 0.755,
+      "mattr_q25": 0.755,
+      "mattr_q75": 0.755,
+      "repeticion_mediana": 0.0,
+      "stopwords_mediana": 0.4166666667,
+      "mayusculas_mediana": 0.0,
+      "revisados": 0,
+      "participacion_pct": 0.1766784452
+    },
+    {
+      "club_id": "CLU013",
+      "nombre_corto": "Fortaleza CEIF",
+      "ciudad_sede": "Bogotá",
+      "region": "Andina",
+      "titulos_liga_hasta_2026_I": 0,
+      "promedio_asistencia_2025": 4075.0,
+      "seguidores_instagram": 169000,
+      "n_textos_adquiridos": 0,
+      "n_textos": 0,
+      "tokens": 0,
+      "n_fuentes": 0,
+      "tokens_mediana": null,
+      "tokens_q25": null,
+      "tokens_q75": null,
+      "mattr_mediana": null,
+      "mattr_q25": null,
+      "mattr_q75": null,
+      "repeticion_mediana": null,
+      "stopwords_mediana": null,
+      "mayusculas_mediana": null,
+      "revisados": 0,
+      "participacion_pct": 0.0
+    },
+    {
+      "club_id": "CLU018",
+      "nombre_corto": "Llaneros FC",
+      "ciudad_sede": "Villavicencio",
+      "region": "Orinoquía",
+      "titulos_liga_hasta_2026_I": 0,
+      "promedio_asistencia_2025": 5458.0,
+      "seguidores_instagram": 74000,
+      "n_textos_adquiridos": 0,
+      "n_textos": 0,
+      "tokens": 0,
+      "n_fuentes": 0,
+      "tokens_mediana": null,
+      "tokens_q25": null,
+      "tokens_q75": null,
+      "mattr_mediana": null,
+      "mattr_q25": null,
+      "mattr_q75": null,
+      "repeticion_mediana": null,
+      "stopwords_mediana": null,
+      "mayusculas_mediana": null,
+      "revisados": 0,
+      "participacion_pct": 0.0
+    },
+    {
+      "club_id": "CLU001",
+      "nombre_corto": "Águilas Doradas",
+      "ciudad_sede": "Rionegro",
+      "region": "Andina",
+      "titulos_liga_hasta_2026_I": 0,
+      "promedio_asistencia_2025": 1821.0,
+      "seguidores_instagram": 90000,
+      "n_textos_adquiridos": 0,
+      "n_textos": 0,
+      "tokens": 0,
+      "n_fuentes": 0,
+      "tokens_mediana": null,
+      "tokens_q25": null,
+      "tokens_q75": null,
+      "mattr_mediana": null,
+      "mattr_q25": null,
+      "mattr_q75": null,
+      "repeticion_mediana": null,
+      "stopwords_mediana": null,
+      "mayusculas_mediana": null,
+      "revisados": 0,
+      "participacion_pct": 0.0
+    }
+  ],
+  "por_fuente": [
+    {
+      "fuente": "Barrabrava.net",
+      "n_textos": 370,
+      "clubes_con_textos": 17,
+      "tokens": 24508,
+      "n_fuentes": 1,
+      "tokens_mediana": 58.0,
+      "tokens_q25": 41.0,
+      "tokens_q75": 80.0,
+      "mattr_mediana": 0.8523054576,
+      "mattr_q25": 0.8035968992,
+      "mattr_q75": 0.8891734417,
+      "repeticion_mediana": 0.0,
+      "stopwords_mediana": 0.4779364049,
+      "mayusculas_mediana": 0.0,
+      "revisados": 26,
+      "n_textos_adquiridos": 388,
+      "participacion_pct": 65.371024735
+    },
+    {
+      "fuente": "FanChants",
+      "n_textos": 161,
+      "clubes_con_textos": 9,
+      "tokens": 4990,
+      "n_fuentes": 1,
+      "tokens_mediana": 23.0,
+      "tokens_q25": 16.0,
+      "tokens_q75": 42.0,
+      "mattr_mediana": 0.7692307692,
+      "mattr_q25": 0.5909090909,
+      "mattr_q75": 0.8611764706,
+      "repeticion_mediana": 0.0,
+      "stopwords_mediana": 0.4375,
+      "mayusculas_mediana": 0.0,
+      "revisados": 11,
+      "n_textos_adquiridos": 176,
+      "participacion_pct": 28.445229682
+    },
+    {
+      "fuente": "Fortaleza Leoparda (4mg)",
+      "n_textos": 18,
+      "clubes_con_textos": 1,
+      "tokens": 769,
+      "n_fuentes": 1,
+      "tokens_mediana": 36.5,
+      "tokens_q25": 22.25,
+      "tokens_q75": 58.75,
+      "mattr_mediana": 0.8461538462,
+      "mattr_q25": 0.7604,
+      "mattr_q75": 0.8993382353,
+      "repeticion_mediana": 0.0,
+      "stopwords_mediana": 0.5108695652,
+      "mayusculas_mediana": 1.0,
+      "revisados": 0,
+      "n_textos_adquiridos": 18,
+      "participacion_pct": 3.1802120141
+    },
+    {
+      "fuente": "Blog Attake Massivo Pasto & La Banda Tricolor",
+      "n_textos": 17,
+      "clubes_con_textos": 1,
+      "tokens": 954,
+      "n_fuentes": 1,
+      "tokens_mediana": 47.0,
+      "tokens_q25": 40.0,
+      "tokens_q75": 65.0,
+      "mattr_mediana": 0.828,
+      "mattr_q25": 0.7826086957,
+      "mattr_q75": 0.8656,
+      "repeticion_mediana": 0.0,
+      "stopwords_mediana": 0.4545454545,
+      "mayusculas_mediana": 1.0,
+      "revisados": 17,
+      "n_textos_adquiridos": 18,
+      "participacion_pct": 3.0035335689
+    }
+  ],
+  "por_region": [
+    {
+      "region": "Andina",
+      "clubes_universo": 13,
+      "adquiridos": 478,
+      "n_textos": 450,
+      "clubes_con_textos": 11,
+      "tokens": 24015,
+      "n_fuentes": 3,
+      "tokens_mediana": 45.0,
+      "tokens_q25": 27.0,
+      "tokens_q75": 70.75,
+      "mattr_mediana": 0.8397297297,
+      "mattr_q25": 0.76,
+      "mattr_q75": 0.8862925373,
+      "repeticion_mediana": 0.0,
+      "stopwords_mediana": 0.4725975976,
+      "mayusculas_mediana": 0.0,
+      "revisados": 33,
+      "participacion_pct": 79.5053003534
+    },
+    {
+      "region": "Pacífica",
+      "clubes_universo": 3,
+      "adquiridos": 85,
+      "n_textos": 80,
+      "clubes_con_textos": 3,
+      "tokens": 4696,
+      "n_fuentes": 3,
+      "tokens_mediana": 45.5,
+      "tokens_q25": 32.5,
+      "tokens_q75": 67.0,
+      "mattr_mediana": 0.8251150895,
+      "mattr_q25": 0.7521323529,
+      "mattr_q75": 0.8658666667,
+      "repeticion_mediana": 0.0,
+      "stopwords_mediana": 0.463591375,
+      "mayusculas_mediana": 0.0,
+      "revisados": 20,
+      "participacion_pct": 14.1342756184
+    },
+    {
+      "region": "Caribe",
+      "clubes_universo": 3,
+      "adquiridos": 37,
+      "n_textos": 36,
+      "clubes_con_textos": 3,
+      "tokens": 2510,
+      "n_fuentes": 2,
+      "tokens_mediana": 63.5,
+      "tokens_q25": 41.25,
+      "tokens_q75": 84.5,
+      "mattr_mediana": 0.8607575758,
+      "mattr_q25": 0.8301821862,
+      "mattr_q75": 0.8950629371,
+      "repeticion_mediana": 0.0,
+      "stopwords_mediana": 0.4882275132,
+      "mayusculas_mediana": 0.0090785474,
+      "revisados": 1,
+      "participacion_pct": 6.3604240283
+    },
+    {
+      "region": "Orinoquía",
+      "clubes_universo": 1,
+      "adquiridos": 0,
+      "n_textos": 0,
+      "clubes_con_textos": 0,
+      "tokens": 0,
+      "n_fuentes": 0,
+      "tokens_mediana": null,
+      "tokens_q25": null,
+      "tokens_q75": null,
+      "mattr_mediana": null,
+      "mattr_q25": null,
+      "mattr_q75": null,
+      "repeticion_mediana": null,
+      "stopwords_mediana": null,
+      "mayusculas_mediana": null,
+      "revisados": 0,
+      "participacion_pct": 0.0
+    }
+  ],
+  "fuente_por_region_n": [
+    {
+      "region": "Andina",
+      "Barrabrava.net": 293,
+      "Blog Attake Massivo Pasto & La Banda Tricolor": 0,
+      "FanChants": 139,
+      "Fortaleza Leoparda (4mg)": 18
+    },
+    {
+      "region": "Caribe",
+      "Barrabrava.net": 35,
+      "Blog Attake Massivo Pasto & La Banda Tricolor": 0,
+      "FanChants": 1,
+      "Fortaleza Leoparda (4mg)": 0
+    },
+    {
+      "region": "Pacífica",
+      "Barrabrava.net": 42,
+      "Blog Attake Massivo Pasto & La Banda Tricolor": 17,
+      "FanChants": 21,
+      "Fortaleza Leoparda (4mg)": 0
+    }
+  ],
+  "fuente_por_region_pct": [
+    {
+      "region": "Andina",
+      "Barrabrava.net": 65.1111111111,
+      "Blog Attake Massivo Pasto & La Banda Tricolor": 0.0,
+      "FanChants": 30.8888888889,
+      "Fortaleza Leoparda (4mg)": 4.0
+    },
+    {
+      "region": "Caribe",
+      "Barrabrava.net": 97.2222222222,
+      "Blog Attake Massivo Pasto & La Banda Tricolor": 0.0,
+      "FanChants": 2.7777777778,
+      "Fortaleza Leoparda (4mg)": 0.0
+    },
+    {
+      "region": "Pacífica",
+      "Barrabrava.net": 52.5,
+      "Blog Attake Massivo Pasto & La Banda Tricolor": 21.25,
+      "FanChants": 26.25,
+      "Fortaleza Leoparda (4mg)": 0.0
+    }
+  ],
+  "stopwords": {
+    "media_por_letra_pct": 44.62735943647459,
+    "mediana_por_letra_pct": 47.01426024955437,
+    "q25_por_letra_pct": 40.0,
+    "q75_por_letra_pct": 52.049586776859506,
+    "bootstrap": {
+      "replicas": 2000,
+      "semilla": 20260910,
+      "intervalo_empirico_95": [
+        0.23302736046514833,
+        0.38728151435287705
+      ]
+    },
+    "sensibilidad": [
+      {
+        "min_tokens": 1,
+        "n_textos": 566,
+        "rho_stopwords": 0.31129549327566836,
+        "rho_ttr": -0.32007315959859883,
+        "rho_mattr_25": 0.22268530726218294
+      },
+      {
+        "min_tokens": 10,
+        "n_textos": 555,
+        "rho_stopwords": 0.27649980100384614,
+        "rho_ttr": -0.3687131015395446,
+        "rho_mattr_25": 0.19070784292534484
+      },
+      {
+        "min_tokens": 25,
+        "n_textos": 447,
+        "rho_stopwords": 0.18513106936281454,
+        "rho_ttr": -0.4600213862159542,
+        "rho_mattr_25": 0.08935982090941105
+      },
+      {
+        "min_tokens": 50,
+        "n_textos": 256,
+        "rho_stopwords": 0.05720654545719136,
+        "rho_ttr": -0.4370002366903496,
+        "rho_mattr_25": 0.028005762809064607
+      }
+    ],
+    "por_estrato": [
+      {
+        "estrato": "1–9",
+        "n_textos": 11,
+        "mediana_tokens": 8.0,
+        "mediana_stopwords": 0.125,
+        "q25_stopwords": 0.0,
+        "q75_stopwords": 0.1944444444
+      },
+      {
+        "estrato": "10–24",
+        "n_textos": 108,
+        "mediana_tokens": 17.0,
+        "mediana_stopwords": 0.3956521739,
+        "q25_stopwords": 0.3260869565,
+        "q75_stopwords": 0.5
+      },
+      {
+        "estrato": "25–49",
+        "n_textos": 191,
+        "mediana_tokens": 40.0,
+        "mediana_stopwords": 0.4571428571,
+        "q25_stopwords": 0.4021276596,
+        "q75_stopwords": 0.5147186147
+      },
+      {
+        "estrato": "50–99",
+        "n_textos": 208,
+        "mediana_tokens": 69.0,
+        "mediana_stopwords": 0.4852941176,
+        "q25_stopwords": 0.4461018711,
+        "q75_stopwords": 0.5275974026
+      },
+      {
+        "estrato": "100+",
+        "n_textos": 48,
+        "mediana_tokens": 123.5,
+        "mediana_stopwords": 0.4956140351,
+        "q25_stopwords": 0.4531683426,
+        "q75_stopwords": 0.5331221198
+      }
+    ]
+  },
+  "asociaciones_cobertura": [
+    {
+      "variable": "titulos_liga_hasta_2026_I",
+      "n_pares": 20,
+      "n_universo": 20,
+      "rho": 0.8177796244184116,
+      "n_con_textos": 17,
+      "rho_con_textos": 0.7385631706714584
+    },
+    {
+      "variable": "promedio_asistencia_2025",
+      "n_pares": 18,
+      "n_universo": 20,
+      "rho": 0.8138590313005536,
+      "n_con_textos": 15,
+      "rho_con_textos": 0.7714285714285712
+    },
+    {
+      "variable": "seguidores_instagram",
+      "n_pares": 20,
+      "n_universo": 20,
+      "rho": 0.7314513912421217,
+      "n_con_textos": 17,
+      "rho_con_textos": 0.7099940022416067
+    }
+  ],
+  "lexico": {
+    "n_tokens": 16894,
+    "n_bigramas": 16328,
+    "n_tipos": 2461,
+    "unigramas": [
+      {
+        "token": "vamos",
+        "apariciones": 548,
+        "n_textos": 210,
+        "por_mil": 32.437551793536166
+      },
+      {
+        "token": "no",
+        "apariciones": 543,
+        "n_textos": 281,
+        "por_mil": 32.14158872972653
+      },
+      {
+        "token": "dale",
+        "apariciones": 477,
+        "n_textos": 85,
+        "por_mil": 28.234876287439327
+      },
+      {
+        "token": "quiero",
+        "apariciones": 280,
+        "n_textos": 159,
+        "por_mil": 16.573931573339646
+      },
+      {
+        "token": "siempre",
+        "apariciones": 280,
+        "n_textos": 176,
+        "por_mil": 16.573931573339646
+      },
+      {
+        "token": "campeón",
+        "apariciones": 202,
+        "n_textos": 133,
+        "por_mil": 11.956907777909317
+      },
+      {
+        "token": "banda",
+        "apariciones": 178,
+        "n_textos": 124,
+        "por_mil": 10.53628507162306
+      },
+      {
+        "token": "voy",
+        "apariciones": 178,
+        "n_textos": 124,
+        "por_mil": 10.53628507162306
+      },
+      {
+        "token": "alentar",
+        "apariciones": 170,
+        "n_textos": 124,
+        "por_mil": 10.062744169527644
+      },
+      {
+        "token": "ver",
+        "apariciones": 169,
+        "n_textos": 123,
+        "por_mil": 10.003551556765716
+      },
+      {
+        "token": "ganar",
+        "apariciones": 158,
+        "n_textos": 112,
+        "por_mil": 9.352432816384516
+      },
+      {
+        "token": "corazón",
+        "apariciones": 148,
+        "n_textos": 109,
+        "por_mil": 8.760506688765242
+      },
+      {
+        "token": "mas",
+        "apariciones": 147,
+        "n_textos": 104,
+        "por_mil": 8.701314076003316
+      },
+      {
+        "token": "hinchada",
+        "apariciones": 135,
+        "n_textos": 94,
+        "por_mil": 7.991002722860187
+      },
+      {
+        "token": "rojo",
+        "apariciones": 134,
+        "n_textos": 95,
+        "por_mil": 7.93181011009826
+      },
+      {
+        "token": "vos",
+        "apariciones": 134,
+        "n_textos": 87,
+        "por_mil": 7.93181011009826
+      },
+      {
+        "token": "huevos",
+        "apariciones": 126,
+        "n_textos": 66,
+        "por_mil": 7.458269208002841
+      },
+      {
+        "token": "vida",
+        "apariciones": 123,
+        "n_textos": 104,
+        "por_mil": 7.28069136971706
+      },
+      {
+        "token": "sigo",
+        "apariciones": 117,
+        "n_textos": 93,
+        "por_mil": 6.925535693145496
+      },
+      {
+        "token": "va",
+        "apariciones": 117,
+        "n_textos": 81,
+        "por_mil": 6.925535693145496
+      },
+      {
+        "token": "hoy",
+        "apariciones": 109,
+        "n_textos": 69,
+        "por_mil": 6.451994791050077
+      },
+      {
+        "token": "verde",
+        "apariciones": 106,
+        "n_textos": 57,
+        "por_mil": 6.2744169527642955
+      },
+      {
+        "token": "vamo",
+        "apariciones": 105,
+        "n_textos": 44,
+        "por_mil": 6.215224340002368
+      },
+      {
+        "token": "todas",
+        "apariciones": 97,
+        "n_textos": 78,
+        "por_mil": 5.741683437906949
+      },
+      {
+        "token": "oh",
+        "apariciones": 96,
+        "n_textos": 30,
+        "por_mil": 5.682490825145022
+      }
+    ],
+    "bigramas": [
+      {
+        "bigrama": "dale dale",
+        "apariciones": 198,
+        "n_textos": 48,
+        "por_mil": 12.12640862322391
+      },
+      {
+        "bigrama": "vamos vamos",
+        "apariciones": 102,
+        "n_textos": 44,
+        "por_mil": 6.246937775600196
+      },
+      {
+        "bigrama": "dale ve",
+        "apariciones": 66,
+        "n_textos": 15,
+        "por_mil": 4.0421362077413034
+      },
+      {
+        "bigrama": "no importa",
+        "apariciones": 61,
+        "n_textos": 46,
+        "por_mil": 3.7359137677609016
+      },
+      {
+        "bigrama": "santa fe",
+        "apariciones": 60,
+        "n_textos": 32,
+        "por_mil": 3.6746692797648213
+      },
+      {
+        "bigrama": "ole ole",
+        "apariciones": 54,
+        "n_textos": 9,
+        "por_mil": 3.307202351788339
+      },
+      {
+        "bigrama": "pongan huevos",
+        "apariciones": 51,
+        "n_textos": 31,
+        "por_mil": 3.123468887800098
+      },
+      {
+        "bigrama": "todas partes",
+        "apariciones": 51,
+        "n_textos": 41,
+        "por_mil": 3.123468887800098
+      },
+      {
+        "bigrama": "ve dale",
+        "apariciones": 46,
+        "n_textos": 12,
+        "por_mil": 2.8172464478196964
+      },
+      {
+        "bigrama": "ser campeón",
+        "apariciones": 37,
+        "n_textos": 31,
+        "por_mil": 2.266046055854973
+      },
+      {
+        "bigrama": "vengo ver",
+        "apariciones": 37,
+        "n_textos": 33,
+        "por_mil": 2.266046055854973
+      },
+      {
+        "bigrama": "vos sos",
+        "apariciones": 37,
+        "n_textos": 29,
+        "por_mil": 2.266046055854973
+      },
+      {
+        "bigrama": "vamos ganar",
+        "apariciones": 34,
+        "n_textos": 24,
+        "por_mil": 2.082312591866732
+      },
+      {
+        "bigrama": "oh oh",
+        "apariciones": 32,
+        "n_textos": 11,
+        "por_mil": 1.9598236158745712
+      },
+      {
+        "bigrama": "siempre voy",
+        "apariciones": 31,
+        "n_textos": 29,
+        "por_mil": 1.898579127878491
+      },
+      {
+        "bigrama": "voy alentar",
+        "apariciones": 29,
+        "n_textos": 29,
+        "por_mil": 1.7760901518863301
+      },
+      {
+        "bigrama": "sigo todas",
+        "apariciones": 28,
+        "n_textos": 22,
+        "por_mil": 1.7148456638902498
+      },
+      {
+        "bigrama": "vengo alentar",
+        "apariciones": 26,
+        "n_textos": 17,
+        "por_mil": 1.5923566878980893
+      },
+      {
+        "bigrama": "hoy ganar",
+        "apariciones": 25,
+        "n_textos": 21,
+        "por_mil": 1.5311121999020088
+      },
+      {
+        "bigrama": "huevos huevos",
+        "apariciones": 25,
+        "n_textos": 13,
+        "por_mil": 1.5311121999020088
+      }
+    ],
+    "frecuencia_minima_distintivos": 5,
+    "escala_prior": 0.01,
+    "distintivos": [
+      {
+        "region": "Andina",
+        "token": "millos",
+        "n_region": 82,
+        "n_resto": 3,
+        "tokens_elegibles_region": 10827,
+        "tokens_elegibles_resto": 3066,
+        "z_log_odds": 3.5393161537364937
+      },
+      {
+        "region": "Andina",
+        "token": "huevos",
+        "n_region": 113,
+        "n_resto": 13,
+        "tokens_elegibles_region": 10827,
+        "tokens_elegibles_resto": 3066,
+        "z_log_odds": 3.0511734839225917
+      },
+      {
+        "region": "Andina",
+        "token": "fe",
+        "n_region": 63,
+        "n_resto": 0,
+        "tokens_elegibles_region": 10827,
+        "tokens_elegibles_resto": 3066,
+        "z_log_odds": 2.6780125501196115
+      },
+      {
+        "region": "Andina",
+        "token": "santa",
+        "n_region": 62,
+        "n_resto": 0,
+        "tokens_elegibles_region": 10827,
+        "tokens_elegibles_resto": 3066,
+        "z_log_odds": 2.6566033260970747
+      },
+      {
+        "region": "Andina",
+        "token": "nacional",
+        "n_region": 56,
+        "n_resto": 4,
+        "tokens_elegibles_region": 10827,
+        "tokens_elegibles_resto": 3066,
+        "z_log_odds": 2.64750716872729
+      },
+      {
+        "region": "Andina",
+        "token": "equidad",
+        "n_region": 60,
+        "n_resto": 0,
+        "tokens_elegibles_region": 10827,
+        "tokens_elegibles_resto": 3066,
+        "z_log_odds": 2.6132656688587304
+      },
+      {
+        "region": "Andina",
+        "token": "ve",
+        "n_region": 69,
+        "n_resto": 7,
+        "tokens_elegibles_region": 10827,
+        "tokens_elegibles_resto": 3066,
+        "z_log_odds": 2.563120426752943
+      },
+      {
+        "region": "Andina",
+        "token": "años",
+        "n_region": 47,
+        "n_resto": 3,
+        "tokens_elegibles_region": 10827,
+        "tokens_elegibles_resto": 3066,
+        "z_log_odds": 2.4935878996240097
+      },
+      {
+        "region": "Andina",
+        "token": "once",
+        "n_region": 54,
+        "n_resto": 0,
+        "tokens_elegibles_region": 10827,
+        "tokens_elegibles_resto": 3066,
+        "z_log_odds": 2.4787689566843003
+      },
+      {
+        "region": "Andina",
+        "token": "vamos",
+        "n_region": 450,
+        "n_resto": 98,
+        "tokens_elegibles_region": 10827,
+        "tokens_elegibles_resto": 3066,
+        "z_log_odds": 2.401041538370242
+      },
+      {
+        "region": "Caribe",
+        "token": "fiesta",
+        "n_region": 12,
+        "n_resto": 34,
+        "tokens_elegibles_region": 1001,
+        "tokens_elegibles_resto": 12892,
+        "z_log_odds": 4.318085352249718
+      },
+      {
+        "region": "Caribe",
+        "token": "frente",
+        "n_region": 10,
+        "n_resto": 24,
+        "tokens_elegibles_region": 1001,
+        "tokens_elegibles_resto": 12892,
+        "z_log_odds": 4.276562271451891
+      },
+      {
+        "region": "Caribe",
+        "token": "sur",
+        "n_region": 6,
+        "n_resto": 8,
+        "tokens_elegibles_region": 1001,
+        "tokens_elegibles_resto": 12892,
+        "z_log_odds": 4.039420013000351
+      },
+      {
+        "region": "Caribe",
+        "token": "papá",
+        "n_region": 5,
+        "n_resto": 4,
+        "tokens_elegibles_region": 1001,
+        "tokens_elegibles_resto": 12892,
+        "z_log_odds": 4.004597462531905
+      },
+      {
+        "region": "Caribe",
+        "token": "junior",
+        "n_region": 31,
+        "n_resto": 0,
+        "tokens_elegibles_region": 1001,
+        "tokens_elegibles_resto": 12892,
+        "z_log_odds": 3.9222219243132046
+      },
+      {
+        "region": "Caribe",
+        "token": "orgullo",
+        "n_region": 7,
+        "n_resto": 16,
+        "tokens_elegibles_region": 1001,
+        "tokens_elegibles_resto": 12892,
+        "z_log_odds": 3.6518378671260314
+      },
+      {
+        "region": "Caribe",
+        "token": "banderas",
+        "n_region": 5,
+        "n_resto": 9,
+        "tokens_elegibles_region": 1001,
+        "tokens_elegibles_resto": 12892,
+        "z_log_odds": 3.38196460015145
+      },
+      {
+        "region": "Caribe",
+        "token": "tiburón",
+        "n_region": 23,
+        "n_resto": 0,
+        "tokens_elegibles_region": 1001,
+        "tokens_elegibles_resto": 12892,
+        "z_log_odds": 3.374969759649146
+      },
+      {
+        "region": "Caribe",
+        "token": "sé",
+        "n_region": 4,
+        "n_resto": 5,
+        "tokens_elegibles_region": 1001,
+        "tokens_elegibles_resto": 12892,
+        "z_log_odds": 3.3443711731043937
+      },
+      {
+        "region": "Caribe",
+        "token": "libertadores",
+        "n_region": 5,
+        "n_resto": 10,
+        "tokens_elegibles_region": 1001,
+        "tokens_elegibles_resto": 12892,
+        "z_log_odds": 3.256160497716522
+      },
+      {
+        "region": "Pacífica",
+        "token": "dale",
+        "n_region": 135,
+        "n_resto": 342,
+        "tokens_elegibles_region": 2065,
+        "tokens_elegibles_resto": 11828,
+        "z_log_odds": 8.177873367811879
+      },
+      {
+        "region": "Pacífica",
+        "token": "cali",
+        "n_region": 23,
+        "n_resto": 2,
+        "tokens_elegibles_region": 2065,
+        "tokens_elegibles_resto": 11828,
+        "z_log_odds": 5.783175706512071
+      },
+      {
+        "region": "Pacífica",
+        "token": "tricolor",
+        "n_region": 12,
+        "n_resto": 2,
+        "tokens_elegibles_region": 2065,
+        "tokens_elegibles_resto": 11828,
+        "z_log_odds": 4.630411087820256
+      },
+      {
+        "region": "Pacífica",
+        "token": "olé",
+        "n_region": 12,
+        "n_resto": 10,
+        "tokens_elegibles_region": 2065,
+        "tokens_elegibles_resto": 11828,
+        "z_log_odds": 4.424143073943091
+      },
+      {
+        "region": "Pacífica",
+        "token": "ole",
+        "n_region": 24,
+        "n_resto": 46,
+        "tokens_elegibles_region": 2065,
+        "tokens_elegibles_resto": 11828,
+        "z_log_odds": 4.269873226559025
+      },
+      {
+        "region": "Pacífica",
+        "token": "sos",
+        "n_region": 28,
+        "n_resto": 64,
+        "tokens_elegibles_region": 2065,
+        "tokens_elegibles_resto": 11828,
+        "z_log_odds": 3.985632912680227
+      },
+      {
+        "region": "Pacífica",
+        "token": "pasto",
+        "n_region": 37,
+        "n_resto": 0,
+        "tokens_elegibles_region": 2065,
+        "tokens_elegibles_resto": 11828,
+        "z_log_odds": 3.8278940948550613
+      },
+      {
+        "region": "Pacífica",
+        "token": "caer",
+        "n_region": 6,
+        "n_resto": 2,
+        "tokens_elegibles_region": 2065,
+        "tokens_elegibles_resto": 11828,
+        "z_log_odds": 3.444831626963968
+      },
+      {
+        "region": "Pacífica",
+        "token": "eh",
+        "n_region": 6,
+        "n_resto": 3,
+        "tokens_elegibles_region": 2065,
+        "tokens_elegibles_resto": 11828,
+        "z_log_odds": 3.3973812007811817
+      },
+      {
+        "region": "Pacífica",
+        "token": "diablo",
+        "n_region": 10,
+        "n_resto": 14,
+        "tokens_elegibles_region": 2065,
+        "tokens_elegibles_resto": 11828,
+        "z_log_odds": 3.3329477330321082
+      }
+    ]
+  }
+}
