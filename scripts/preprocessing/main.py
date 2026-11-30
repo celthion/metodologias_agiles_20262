@@ -9,8 +9,13 @@ import sys
 import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
+import nltk
 import pandas as pd
+from nltk.corpus.reader import WordListCorpusReader
+from nltk.downloader import Downloader, Package
+from nltk.tokenize import RegexpTokenizer
 
 from scripts.data_acquisition.main import (
     MANIFIESTO, RAIZ_REPOSITORIO, cargar_archivo, clave_unica, escritura_atomica,
@@ -19,14 +24,14 @@ from scripts.data_acquisition.main import (
 
 
 DESTINO = RAIZ_REPOSITORIO / "data/fase2"
-RECURSO_STOPWORDS = Path(__file__).with_name("stopwords_es.txt")
-HUELLA_STOPWORDS = "6125eadf28ba664a60bf4296147bcbd40b80be93670056fdb229960ac15e2310"
+REVISION_NLTK_DATA = "550b6625bcef1f2abff2ff770a5a0d272c9c6b2a"
+HUELLA_CORPUS_NLTK = "48c0e52d8b52546e827f53761fb30300c0ab94f70660d28bd65ba0a86270946b"
 INSUMOS = ("canticos.csv", "clubes.csv", "decisiones_revision_fase2.csv")
 NUCLEO = ("cantico_id", "club_id", "titulo_referencia", "letra_original", "fuente", "url",
           "fecha_consulta", "metodo_adquisicion", "numero_palabras")
 CONTEXTO = ("titulos_liga_hasta_2026_I", "promedio_asistencia_2025", "seguidores_instagram")
 NEGACIONES = frozenset({"no", "ni", "nunca", "jamás", "jamas", "sin", "tampoco"})
-TOKEN = re.compile(r"\w+(?:['’*]+\w+)*")
+TOKENIZADOR = RegexpTokenizer(r"\w+(?:['’*]+\w+)*", flags=re.UNICODE)
 ASTERISCO = re.compile(r"(?<!\w)[^\W_]+(?:\*+[^\W_]*)+(?!\w)")
 ALARGAMIENTO = re.compile(r"([a-záéíóúüñ])\1{2,}")
 EDITORIAL = re.compile(
@@ -60,11 +65,24 @@ def leer_insumos(origen: Path | None):
     return manifiesto, tablas
 
 
-def leer_stopwords() -> frozenset[str]:
-    contenido = RECURSO_STOPWORDS.read_bytes()
-    if sha256(contenido) != HUELLA_STOPWORDS:
-        raise ValueError("La huella SHA-256 de stopwords_es.txt no coincide.")
-    palabras = frozenset(contenido.decode("utf-8").splitlines())
+def leer_stopwords(cache: Path) -> frozenset[str]:
+    """Descarga el corpus oficial una vez y lee su lista española con NLTK."""
+    archivo = cache / "corpora/stopwords.zip"
+    if not archivo.is_file() or sha256(archivo.read_bytes()) != HUELLA_CORPUS_NLTK:
+        # Metadatos del paquete en el índice de la revisión fijada de nltk_data.
+        url = (f"https://raw.githubusercontent.com/nltk/nltk_data/{REVISION_NLTK_DATA}"
+               "/packages/corpora/stopwords.zip")
+        paquete = Package("stopwords", url, subdir="corpora", size=37733, unzipped_size=89446,
+                          checksum="16da2726eaacf9c9982f68b054445604", unzip=False)
+        with TemporaryDirectory(prefix="stopwords-nltk-") as temporal:
+            Downloader(download_dir=temporal).download(paquete, quiet=True, raise_on_error=True)
+            contenido = (Path(temporal) / paquete.filename).read_bytes()
+            if sha256(contenido) != HUELLA_CORPUS_NLTK:
+                raise ValueError("El corpus oficial de stopwords no coincide con la huella de la revisión fijada.")
+            escritura_atomica(archivo, contenido)
+    raiz = nltk.data.find("corpora/stopwords.zip/stopwords/", paths=[str(cache)])
+    lector = WordListCorpusReader(raiz, ["spanish"], encoding="utf-8")
+    palabras = frozenset(palabra.casefold() for palabra in lector.words("spanish"))
     if len(palabras) != 313:
         raise ValueError("El inventario lingüístico debe contener 313 palabras.")
     return palabras
@@ -168,7 +186,7 @@ def restaurar(coincidencia: re.Match) -> str:
 
 def preparar_texto(letra: str, inventario: frozenset[str]) -> tuple[dict, Counter, Counter]:
     """Separa los descriptores de la letra original de las vistas derivadas de PLN."""
-    original = TOKEN.findall(letra)
+    original = TOKENIZADOR.tokenize(letra)
     tokens = [t.casefold() for t in original]
     if not tokens:
         raise ValueError("Hay una letra sin tokens.")
@@ -189,10 +207,10 @@ def preparar_texto(letra: str, inventario: frozenset[str]) -> tuple[dict, Counte
     modelo = re.sub(r"\n{3,}", "\n\n", "\n".join(
         re.sub(r"[ \t]+", " ", linea).strip() for linea in con_equivalencias.split("\n")
     )).strip()
-    tokens_modelo = [t.casefold() for t in TOKEN.findall(modelo)]
+    tokens_modelo = [t.casefold() for t in TOKENIZADOR.tokenize(modelo)]
     lexico_filtrado = tokens_lexicos(tokens_modelo, exclusiones)
     pendientes = sorted({m.group().casefold() for m in ASTERISCO.finditer(modelo)})
-    sin_edicion = len(TOKEN.findall(EDITORIAL.sub(" ", letra)))
+    sin_edicion = len(TOKENIZADOR.tokenize(EDITORIAL.sub(" ", letra)))
     lineas = letra.count("\n") + 1
     campos = {
         "n_tokens": n, "n_tipos": len(set(tokens)), "n_tokens_lexicos": len(lexico),
@@ -228,7 +246,7 @@ def preparar(origen: Path | None, destino: Path) -> dict:
     canticos, clubes, decisiones = (tablas[nombre] for nombre in INSUMOS)
     if any(fila["fecha_consulta"] != manifiesto["fecha_corte"] for fila in canticos):
         raise ValueError("Hay letras fuera de la fecha de consulta del corte.")
-    inventario = leer_stopwords()
+    inventario = leer_stopwords(destino / "recursos_nltk")
     curados, excluidos, bitacora = aplicar_curaduria(canticos, clubes, decisiones)
     base = pd.DataFrame(curados)
     catalogo = pd.DataFrame(clubes)[["club_id", "nombre_corto", "ciudad_sede", "region", *CONTEXTO]].copy()
@@ -278,7 +296,8 @@ def preparar(origen: Path | None, destino: Path) -> dict:
     recibo = {
         "corte": manifiesto["version"], "fecha_corte": manifiesto["fecha_corte"],
         "insumos_sha256": {nombre: manifiesto["archivos"][nombre]["sha256"] for nombre in INSUMOS},
-        "stopwords_sha256": HUELLA_STOPWORDS, "stopwords_es": len(inventario),
+        "nltk_version": nltk.__version__, "nltk_data_revision": REVISION_NLTK_DATA,
+        "nltk_stopwords_zip_sha256": HUELLA_CORPUS_NLTK, "stopwords_es": len(inventario),
         "negaciones_protegidas": sorted(NEGACIONES), "adquiridos": len(canticos),
         "excluidos": len(excluidos), "preparados": len(corpus), "columnas_corpus": len(corpus.columns),
         "clubes_universo": len(clubes), "clubes_con_textos": int(corpus["club_id"].nunique()),
@@ -308,7 +327,7 @@ def main() -> int:
     args = parser.parse_args()
     try:
         recibo = preparar(args.origen_local, args.destino)
-    except (OSError, ValueError, csv.Error) as error:
+    except (OSError, ValueError, LookupError, csv.Error) as error:
         print(f"Error de preprocesamiento: {error}", file=sys.stderr)
         return 1
     print(f"{recibo['adquiridos']} adquiridos − {recibo['excluidos']} excluidos = {recibo['preparados']} preparados.")
