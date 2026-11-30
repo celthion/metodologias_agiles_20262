@@ -2,7 +2,7 @@
 
 **Proyecto aplicado · Universidad Nacional de Colombia · 2026-2**
 
-El proyecto estudia los referentes, sentimientos y emociones en letras públicas de cánticos de fútbol colombiano. La adquisición deja un corpus trazable. La segunda entrega lo prepara y examina su cobertura y diversidad antes del análisis de entidades y afecto con modelos preentrenados.
+El proyecto estudia los referentes, sentimientos y emociones en letras públicas de cánticos de fútbol colombiano. El corpus se adquiere y prepara con trazabilidad. Sobre 550 letras curadas se comparan representaciones de texto y modelos preentrenados de afecto y entidades.
 
 > [!NOTE]
 > **Fase 1 · Entendimiento del negocio y carga de datos.** Entrega el **26 de noviembre de 2026**. Los archivos de adquisición corresponden al corte del **1 de septiembre de 2026**.
@@ -18,6 +18,29 @@ El proyecto estudia los referentes, sentimientos y emociones en letras públicas
 | David Cardona Duque | Líder del proyecto y científico de datos |
 | Manuela Zapata Jiménez | Ingeniera de datos |
 | Federico Viviescas Ramirez | Ingeniero en ML |
+
+## Entregables de la fase 3
+
+**Modelamiento y extracción de características · 10 de diciembre de 2026.** Se aplicaron 19 decisiones de similitud y se analizaron **550 cánticos de 17 clubes**. El flujo seleccionado integra BGE-M3 para cuatro dimensiones discursivas, BETO para entidades, RoBERTuito para polaridad y Tabularis para emociones especializadas.
+
+| Entregable | Qué encontrará el lector |
+| --- | --- |
+| [Extracción de características](scripts/features/main.py) | TF-IDF de palabras y caracteres, estructura, MiniLM y auditoría de similitud. |
+| [Entrenamiento y evaluación](scripts/training/main.py) | Ejercicio académico de regresión logística, SVM y selección χ² con clubes reservados. Comparación semántica de doce modelos preentrenados. |
+| [Cuaderno ejecutado](scripts/training/Modelamiento.ipynb) | Reconstruye el corte, ejecuta los scripts y conserva tablas, figuras y controles. |
+| [Reporte de líneas base](docs/modeling/baseline_models.md) | Comparación frente a la clase mayoritaria y evaluación de la referencia de polaridad. |
+| [Reporte del modelo final](docs/modeling/model_report.md) | Comparación sin etiquetas de referencia, sensibilidad y análisis visual por región, club, fuente y referente. |
+
+Desde la raíz del clon:
+
+```bash
+poetry install
+poetry run python -m scripts.preprocessing.main
+poetry run python -m scripts.features.main
+poetry run python -m scripts.training.main
+```
+
+El modo anterior verifica y reutiliza las puntuaciones de referencia para evaluar los 550 cánticos. El grupo opcional de Poetry instala las dependencias para regenerar MiniLM y volver a inferir con los pesos públicos. [Reproducción y opciones de ejecución](docs/modeling/model_report.md#reproducción)
 
 ## Entregables de la fase 2
 
