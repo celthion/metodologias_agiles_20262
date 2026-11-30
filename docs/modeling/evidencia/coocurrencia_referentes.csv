@@ -1,0 +1,9 @@
+referente,tipo_persona,tipo_club,tipo_hinchada,tipo_territorio,tipo_lugar,tipo_animal_simbolo,otro_club,autoridad
+tipo_persona,44,9,6,1,0,11,5,1
+tipo_club,9,84,20,6,0,18,11,5
+tipo_hinchada,6,20,91,9,0,15,3,0
+tipo_territorio,1,6,9,26,0,2,3,1
+tipo_lugar,0,0,0,0,0,0,0,0
+tipo_animal_simbolo,11,18,15,2,0,71,4,7
+otro_club,5,11,3,3,0,4,36,4
+autoridad,1,5,0,1,0,7,4,21

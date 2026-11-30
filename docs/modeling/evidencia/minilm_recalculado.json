@@ -1,0 +1,50 @@
+{
+  "entrada": 566,
+  "revisiones": 19,
+  "componentes": 15,
+  "exclusiones": 16,
+  "final": 550,
+  "clubes": 17,
+  "regiones": {
+    "Andina": 437,
+    "Pacífica": 77,
+    "Caribe": 36
+  },
+  "sha256_textos": "2996aa6ac108e460817c1cd7032c4aaf712bab1d89435cfd51e3c6514aaa094e",
+  "tfidf": {
+    "palabras": {
+      "columnas": 11799,
+      "no_ceros": 25045,
+      "filas_vacias": 0,
+      "varianza_svd_2d": 0.015750519931316376
+    },
+    "caracteres": {
+      "columnas": 8000,
+      "no_ceros": 179638,
+      "filas_vacias": 0,
+      "varianza_svd_2d": 0.029519038274884224
+    }
+  },
+  "descriptores": 10,
+  "minilm_dimensiones": 384,
+  "fragmentos_minilm": 642,
+  "fragmentados_minilm": 78,
+  "subpalabras_minilm": 44284,
+  "modo_minilm": "cpu",
+  "pares_priorizados": {
+    "priorizados": 19,
+    "coinciden_con_revision": 18,
+    "solo_recalculo": [
+      [
+        "CAN0325",
+        "CAN0411"
+      ]
+    ],
+    "solo_revision": [
+      [
+        "CAN0361",
+        "CAN0424"
+      ]
+    ]
+  }
+}

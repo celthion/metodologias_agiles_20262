@@ -1,0 +1,80 @@
+{
+  "modo": "evidencia",
+  "n_canticos": 550,
+  "modelos_evaluados": 12,
+  "configuraciones_evaluadas": 18,
+  "huella_textos": "2996aa6ac108e460817c1cd7032c4aaf712bab1d89435cfd51e3c6514aaa094e",
+  "mejor_diagnostico_regional": {
+    "modelo": "logistica_palabras",
+    "exactitud": 0.7636363636363637,
+    "f1_macro": 0.32149826035783974,
+    "f1_macro_ponderado_por_club": 0.2846899141473887,
+    "f1_macro_media_pliegues": 0.321945960859988,
+    "f1_macro_min_pliegues": 0.3137877373171491,
+    "f1_macro_max_pliegues": 0.3355119825708061
+  },
+  "acuerdo_polaridad": {
+    "exacto": 0.6163636363636363,
+    "kappa": 0.3278775874251426
+  },
+  "acuerdo_ekman_kappa": 0.5043716579531405,
+  "controles": {
+    "corte_alineado": true,
+    "configuraciones_completas": true,
+    "puntuaciones_y_posiciones_validas": true,
+    "ranking_polaridad_reproduce_seleccion": true,
+    "ranking_nli_reproduce_seleccion": true,
+    "ranking_ner_reproduce_seleccion": true,
+    "ranking_emociones_reproduce_seleccion": true
+  },
+  "perfiles_nli_distintos": 499,
+  "mediana_etiquetas_nli": 11.0,
+  "rho_longitud_etiquetas_nli": 0.33628618521406556,
+  "sin_etiquetas_nli": 7,
+  "n_entidades": 800,
+  "canticos_con_entidades": 309,
+  "entidades_enlazadas": 330,
+  "referentes": {
+    "club": 778,
+    "territorio": 114
+  },
+  "seleccion": {
+    "polaridad": {
+      "id": "pysentimiento/robertuito-sentiment-analysis",
+      "revision": "a2cc0f67ebd705c55191e25a05ba23d885fcc09b",
+      "tarea": "Sentimiento ternario",
+      "max_longitud": 128,
+      "formato_pesos": "model.safetensors"
+    },
+    "emociones": {
+      "id": "tabularisai/multilingual-emotion-classification",
+      "revision": "a2b9b4d9640c53e84ab7abdd2a66146d3dafb10c",
+      "tarea": "Emociones especializadas",
+      "max_longitud": 192,
+      "formato_pesos": "model.safetensors",
+      "umbral": 0.5
+    },
+    "dimensiones": {
+      "id": "MoritzLaurer/bge-m3-zeroshot-v2.0",
+      "revision": "9abf1c8aaeb82a2447809c20753ed0b106b76652",
+      "tarea": "Zero-shot NLI",
+      "max_longitud": 512,
+      "formato_pesos": "model.safetensors",
+      "modelo": "MoritzLaurer/bge-m3-zeroshot-v2.0",
+      "formulacion": "B_hipotesis",
+      "regla": "implicacion_vs_resto",
+      "umbral": 0.5,
+      "agregacion": "maximo"
+    },
+    "entidades": {
+      "id": "mrm8488/bert-spanish-cased-finetuned-ner",
+      "revision": "b11721d41d9e948da32fcdabeeef4fb0f3ebcdf7",
+      "tarea": "NER",
+      "max_longitud": 512,
+      "formato_pesos": "pytorch_model.bin",
+      "estrategia": "first",
+      "umbral": 0.0,
+      "umbral_tipificacion": 0.5
+    }
+  }
+}

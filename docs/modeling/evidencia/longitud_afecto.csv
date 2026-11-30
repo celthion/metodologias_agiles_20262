@@ -1,0 +1,34 @@
+etiqueta,rho_longitud
+emocional:alegría,0.10850415148273436
+emocional:euforia,0.2876184834355481
+emocional:amor,0.3614806972007336
+emocional:orgullo,0.32565300512861106
+emocional:esperanza,0.1780598592191497
+emocional:nostalgia,0.22574707848787506
+emocional:tristeza,0.07801280483593577
+emocional:frustración,-0.02118762735792803
+emocional:ira,-0.009022076932363987
+emocional:miedo,-0.003853872967666674
+emocional:desprecio,-0.04030825444773623
+emocional:disgusto,-0.0996029329876419
+identidad:pertenencia,0.3635438022998814
+identidad:lealtad,0.43113014145713363
+identidad:aguante,0.38359768302228836
+identidad:territorialidad,-0.039255080103729544
+identidad:superioridad,0.16990517871065342
+identidad:memoria colectiva,0.33152140178241307
+rival:rivalidad,-0.07216208070802546
+rival:burla,0.0765766055430112
+rival:provocación,0.197312564948078
+rival:desprecio,-0.08204733429787078
+rival:humillación,-0.005897718620230454
+rival:amenaza,0.175206179084194
+rival:hostilidad,0.00010408757086412448
+funcion:alentar,0.19431191075932208
+funcion:celebrar,0.19663415279424903
+funcion:reafirmar identidad,0.45407283096800344
+funcion:recordar,0.04679208779912153
+funcion:provocar,0.14636843986516715
+funcion:intimidar,0.13244991913666482
+funcion:insultar,-0.047381989500110314
+funcion:reclamar,0.21373048220911242
