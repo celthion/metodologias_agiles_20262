@@ -2,7 +2,7 @@
 
 **Proyecto aplicado · Universidad Nacional de Colombia · 2026-2**
 
-El proyecto estudia los referentes, sentimientos y emociones en letras públicas de cánticos de fútbol colombiano. La primera entrega reúne evidencia trazable para que, en fases posteriores, se puedan comparar los resultados de modelos preentrenados por club, región y otras variables de contexto.
+El proyecto estudia los referentes, sentimientos y emociones en letras públicas de cánticos de fútbol colombiano. La adquisición deja un corpus trazable. La segunda entrega lo prepara y examina su cobertura y diversidad antes del análisis de entidades y afecto con modelos preentrenados.
 
 > [!NOTE]
 > **Fase 1 · Entendimiento del negocio y carga de datos.** Entrega el **26 de noviembre de 2026**. Los archivos de adquisición corresponden al corte del **1 de septiembre de 2026**.
@@ -18,6 +18,28 @@ El proyecto estudia los referentes, sentimientos y emociones en letras públicas
 | David Cardona Duque | Líder del proyecto y científico de datos |
 | Manuela Zapata Jiménez | Ingeniera de datos |
 | Federico Viviescas Ramirez | Ingeniero en ML |
+
+## Entregables de la fase 2
+
+**Preprocesamiento y análisis exploratorio · 3 de diciembre de 2026.** Se aplicaron 57 decisiones de curaduría y se obtuvieron **566 cánticos preparados de 17 clubes**.
+
+| Entregable | Qué encontrará el lector |
+| --- | --- |
+| [Preprocesamiento](scripts/preprocessing/main.py) | Curaduría, manejo de faltantes, normalización y control de la letra original. |
+| [Análisis exploratorio](scripts/eda/main.py) | Perfiles por grupo, calidad, sensibilidad, vocabulario y asociaciones descriptivas. |
+| [Cuaderno ejecutado de la fase 2](scripts/eda/EDA.ipynb) | Ejecuta ambos scripts y muestra los resultados, tablas y figuras. |
+| [Definición de los datos preparados](docs/data/data_definition.md#fase-2-datos-de-trabajo) | Entradas, reglas, formato, variables y salidas de la fase. |
+| [Reporte de resumen de los datos](docs/data/data_summary.md) | Resultados, seis figuras y conclusiones para el modelamiento. |
+
+Para reproducir la fase 2 con Poetry, ejecuta desde la raíz:
+
+```bash
+poetry install
+poetry run python -m scripts.preprocessing.main
+poetry run python -m scripts.eda.main
+```
+
+El corpus de cánticos está incluido. El primer preprocesamiento descarga el corpus oficial de stopwords de NLTK y valida su huella. Con el recurso en caché se puede repetir el flujo sin conexión. Los resultados se generan en `data/fase2/` y las métricas se consultan en el [JSON de evidencia](docs/data/evidencia_fase2/metricas.json).
 
 ## Entregables de la fase 1
 
