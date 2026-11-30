@@ -1,0 +1,19 @@
+club_id,referente,canticos,origen,destino
+CLU003,CLU006,2,América de Cali,Atlético Nacional
+CLU003,CLU019,1,América de Cali,Millonarios FC
+CLU006,CLU003,1,Atlético Nacional,América de Cali
+CLU006,CLU019,4,Atlético Nacional,Millonarios FC
+CLU007,CLU006,1,Boyacá Chicó,Atlético Nacional
+CLU007,CLU014,1,Boyacá Chicó,Independiente Santa Fe
+CLU008,CLU005,1,Cúcuta Deportivo,Atlético Bucaramanga
+CLU010,CLU006,2,Independiente Medellín,Atlético Nacional
+CLU010,CLU009,2,Independiente Medellín,Deportivo Cali
+CLU011,CLU006,1,Deportivo Pereira,Atlético Nacional
+CLU014,CLU006,5,Independiente Santa Fe,Atlético Nacional
+CLU014,CLU019,7,Independiente Santa Fe,Millonarios FC
+CLU017,CLU006,2,Junior FC,Atlético Nacional
+CLU017,CLU019,1,Junior FC,Millonarios FC
+CLU019,CLU006,2,Millonarios FC,Atlético Nacional
+CLU019,CLU014,6,Millonarios FC,Independiente Santa Fe
+CLU020,CLU010,1,Once Caldas,Independiente Medellín
+CLU020,CLU011,1,Once Caldas,Deportivo Pereira

@@ -1,0 +1,20 @@
+familia,criterios,ganadora,rango_medio
+NLI,completo,nli_bgem3 | B_hipotesis | implicacion_vs_resto,3.1666666666666665
+NLI,sin auc_lexica_media,nli_bgem3 | B_hipotesis | implicacion_vs_resto,3.25
+NLI,sin acuerdo_intermodelo_rho,nli_bgem3 | A_etiqueta | implicacion_vs_resto,1.75
+NLI,sin etiquetas_informativas,nli_mdeberta | A_etiqueta | implicacion_vs_resto,2.5
+NLI,completo + menos etiquetas activas,nli_bgem3 | B_hipotesis | implicacion_vs_resto,3.125
+Emocion,completo,emo_tabularis,2.0
+Emocion,sin conceptos_cubiertos,emo_robertuito,1.8333333333333333
+Emocion,sin auc_lexica_media,emo_robertuito,2.0
+Emocion,sin no_residual_pct,emo_tabularis,1.6666666666666667
+Emocion,sin acuerdo_con_zero_shot_rho,emo_tabularis,2.0
+NER,completo,ner_beto | first,3.0
+NER,sin cobertura_clubes_pct,ner_beto | first,2.5714285714285716
+NER,sin cobertura_clubes_mayusculas_pct,ner_beto | first,2.9285714285714284
+NER,sin cobertura_territorios_pct,ner_beto | first,2.642857142857143
+NER,sin territorios_como_loc_pct,ner_beto | first,3.2142857142857144
+NER,sin personas,ner_wikineural | first,3.142857142857143
+NER,sin ruido_evidente_pct,ner_beto | first,3.2857142857142856
+NER,sin corta_palabra_pct,ner_beto | first,3.0
+NER,sin cruza_linea_pct,ner_wikineural | first,3.0

@@ -1,0 +1,185 @@
+{
+  "dispositivo": "CPU",
+  "paquetes": {
+    "torch": "2.9.1",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "safetensors": "0.8.0"
+  },
+  "seleccion_muestra": "Dos primeras letras por región y las tres de mayor longitud",
+  "ids_muestra": [
+    "CAN0001",
+    "CAN0002",
+    "CAN0003",
+    "CAN0060",
+    "CAN0061",
+    "CAN0455",
+    "CAN0018",
+    "CAN0454",
+    "CAN0125"
+  ],
+  "resultados": [
+    {
+      "clave": "sent_robertuito",
+      "n": 550,
+      "delta_max": 2.980232238769531e-07,
+      "delta_media": 1.6728422164941628e-09
+    },
+    {
+      "clave": "emo_tabularis",
+      "n": 550,
+      "delta_max": 1.0132789612371518e-06,
+      "delta_media": 2.2827625933235536e-09
+    },
+    {
+      "clave": "ner_beto|simple",
+      "n": 550,
+      "entidades": 926,
+      "menciones_coincidentes": 926,
+      "menciones_solo_referencia": 0,
+      "menciones_solo_validacion": 0
+    },
+    {
+      "clave": "ner_beto|first",
+      "n": 550,
+      "entidades": 800,
+      "menciones_coincidentes": 800,
+      "menciones_solo_referencia": 0,
+      "menciones_solo_validacion": 0
+    },
+    {
+      "clave": "tipificacion_bgem3",
+      "n": 50,
+      "valores_finitos": true
+    },
+    {
+      "clave": "nli_bgem3|A_etiqueta|implicacion_vs_resto",
+      "n": 9,
+      "delta_max": 4.76837158203125e-06,
+      "delta_media": 4.920675748721425e-07
+    },
+    {
+      "clave": "nli_bgem3|B_hipotesis|implicacion_vs_resto",
+      "n": 9,
+      "delta_max": 6.139278411865234e-06,
+      "delta_media": 3.3460860063468587e-07
+    },
+    {
+      "clave": "nli_beto|A_etiqueta|implicacion_vs_contradiccion",
+      "n": 9,
+      "delta_max": 2.175569534301758e-06,
+      "delta_media": 1.3005786486721848e-07
+    },
+    {
+      "clave": "nli_beto|A_etiqueta|implicacion_vs_resto",
+      "n": 9,
+      "delta_max": 1.639127731267731e-06,
+      "delta_media": 1.1586381895539092e-07
+    },
+    {
+      "clave": "nli_beto|B_hipotesis|implicacion_vs_contradiccion",
+      "n": 9,
+      "delta_max": 1.5795230865478516e-06,
+      "delta_media": 1.330644767240497e-07
+    },
+    {
+      "clave": "nli_beto|B_hipotesis|implicacion_vs_resto",
+      "n": 9,
+      "delta_max": 1.2516975402832031e-06,
+      "delta_media": 7.934350935959702e-08
+    },
+    {
+      "clave": "sent_xlmt",
+      "n": 9,
+      "delta_max": 2.980232238769531e-07,
+      "delta_media": 6.664923664363207e-08
+    },
+    {
+      "clave": "emo_robertuito",
+      "n": 9,
+      "delta_max": 7.152557373046875e-07,
+      "delta_media": 2.925856658625728e-08
+    },
+    {
+      "clave": "emo_xlmt_es",
+      "n": 9,
+      "delta_max": 4.76837158203125e-07,
+      "delta_media": 4.867136110207843e-08
+    },
+    {
+      "clave": "emo_goemotions",
+      "n": 9,
+      "delta_max": 2.2649765014648438e-06,
+      "delta_media": 5.8451578747177316e-08
+    },
+    {
+      "clave": "nli_mdeberta|A_etiqueta|implicacion_vs_contradiccion",
+      "n": 9,
+      "delta_max": 5.185604095458984e-06,
+      "delta_media": 1.7861794895770923e-07
+    },
+    {
+      "clave": "nli_mdeberta|A_etiqueta|implicacion_vs_resto",
+      "n": 9,
+      "delta_max": 4.76837158203125e-06,
+      "delta_media": 2.168633219586677e-07
+    },
+    {
+      "clave": "nli_mdeberta|B_hipotesis|implicacion_vs_contradiccion",
+      "n": 9,
+      "delta_max": 5.245208740234375e-06,
+      "delta_media": 1.9902081203602156e-07
+    },
+    {
+      "clave": "nli_mdeberta|B_hipotesis|implicacion_vs_resto",
+      "n": 9,
+      "delta_max": 4.827976226806641e-06,
+      "delta_media": 3.206320985211858e-07
+    },
+    {
+      "clave": "ner_xlmr|simple",
+      "n": 9,
+      "entidades": 78,
+      "menciones_coincidentes": 78,
+      "menciones_solo_referencia": 0,
+      "menciones_solo_validacion": 0
+    },
+    {
+      "clave": "ner_xlmr|first",
+      "n": 9,
+      "entidades": 56,
+      "menciones_coincidentes": 56,
+      "menciones_solo_referencia": 0,
+      "menciones_solo_validacion": 0
+    },
+    {
+      "clave": "ner_wikineural|simple",
+      "n": 9,
+      "entidades": 43,
+      "menciones_coincidentes": 43,
+      "menciones_solo_referencia": 0,
+      "menciones_solo_validacion": 0
+    },
+    {
+      "clave": "ner_wikineural|first",
+      "n": 9,
+      "entidades": 39,
+      "menciones_coincidentes": 39,
+      "menciones_solo_referencia": 0,
+      "menciones_solo_validacion": 0
+    }
+  ],
+  "controles_adicionales": {
+    "beto_xnli_vs_pipeline_transformers": {
+      "n_canticos": 5,
+      "hipotesis_por_cantico": 33,
+      "delta_max": 5.364418029785156e-07,
+      "criterio": "Cinco cánticos de menor longitud, regla implicación frente a contradicción"
+    },
+    "longitud_tipificacion_bgem3": {
+      "pares": 6400,
+      "max_subpalabras": 216,
+      "ventana": 512
+    }
+  }
+}
