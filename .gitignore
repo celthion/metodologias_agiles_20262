@@ -7,3 +7,4 @@ credentials*
 .ipynb_checkpoints/
 /data/raw/
 /data/carga_fase1.json
+/data/fase2/
