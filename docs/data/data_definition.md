@@ -152,3 +152,7 @@ Los CSV de trabajo se escriben con cabecera, separador de coma, UTF-8 con BOM, s
 | `data/fase2/eda/` | Un JSON y seis PNG | Estadísticas y figuras generadas. La [evidencia publicada](evidencia_fase2/) contiene resultados agregados. |
 
 Los resultados de trabajo se regeneran en `data/fase2/`. El primer uso requiere acceso a PyPI para la instalación y a los datos oficiales de NLTK para descargar el recurso. Las ejecuciones posteriores reutilizan la caché verificada. El análisis consume `letra_original` para estudiar estructura y procedencia. Las frecuencias y los términos distintivos se calculan sobre la vista léxica preparada. [Cuaderno ejecutado](../../scripts/eda/EDA.ipynb)
+
+## Corte de modelamiento
+
+La fase 3 aplica una bitácora adicional sobre los 566 textos preparados. Conserva **550 cánticos** con el mismo identificador, letra normalizada y procedencia. El archivo `indice.csv` fija la posición de cada texto en las matrices. Las matrices y las salidas semánticas se documentan con sus reglas y unidades en el reporte del modelo. [Decisiones de similitud](../../data/modeling/decisiones_similitud.csv) · [Contrato de las salidas de modelamiento](../modeling/model_report.md#reproducción)
