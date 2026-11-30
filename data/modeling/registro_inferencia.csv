@@ -1,0 +1,19 @@
+clave,modelo,revision,tarea,configuracion,n_textos,n_fragmentos,textos_fragmentados,max_subpalabras_por_texto,longitud_admitida,parametros_millones,segundos,segundos_por_texto,dispositivo_calculo,desde_cache
+sent_robertuito,pysentimiento/robertuito-sentiment-analysis,a2cc0f67ebd705c55191e25a05ba23d885fcc09b,Sentimiento ternario,clasificacion_media_ponderada,550,591,36,817,128,108.8,21.5,0.039,CPU,False
+sent_xlmt,cardiffnlp/twitter-xlm-roberta-base-sentiment-multilingual,82107f4ccba672c9ab1eee538e727e462cad21de,Sentimiento ternario,clasificacion_media_ponderada,550,551,1,961,512,278.0,73.5,0.134,CPU,False
+emo_robertuito,pysentimiento/robertuito-emotion-analysis,bcd6835f4d1ab1a061bd7437c9d762623c8437ad,Emociones especializadas,clasificacion_media_ponderada,550,591,36,817,128,108.8,20.1,0.036,CPU,False
+emo_xlmt_es,daveni/twitter-xlm-roberta-emotion-es,ab57a1137b2eb1f6c90fc77b0a4c4ced7dbd4d60,Emociones especializadas,clasificacion_media_ponderada,550,551,1,961,512,278.0,47.7,0.087,CPU,False
+emo_goemotions,AnasAlokla/multilingual_go_emotions_V1.1,315b22654fb96b4a3ec0ba3d091f9b897e9f9c10,Emociones especializadas,clasificacion_maximo,550,551,1,989,512,177.9,46.8,0.085,CPU,False
+emo_tabularis,tabularisai/multilingual-emotion-classification,a2b9b4d9640c53e84ab7abdd2a66146d3dafb10c,Emociones especializadas,clasificacion_maximo,550,572,18,961,192,278.1,38.2,0.07,CPU,False
+nli_mdeberta,MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7,b5113eb38ab63efdd7f280f8c144ea8b13f978ce,Zero-shot NLI,zs_A_etiqueta,550,552,1,1097,512,278.8,682.2,1.24,CPU,False
+nli_mdeberta,MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7,b5113eb38ab63efdd7f280f8c144ea8b13f978ce,Zero-shot NLI,zs_B_hipotesis,550,552,1,1098,512,278.8,743.7,1.352,CPU,False
+nli_bgem3,MoritzLaurer/bge-m3-zeroshot-v2.0,9abf1c8aaeb82a2447809c20753ed0b106b76652,Zero-shot NLI,zs_A_etiqueta,550,551,1,961,512,567.8,1089.4,1.981,CPU,False
+nli_bgem3,MoritzLaurer/bge-m3-zeroshot-v2.0,9abf1c8aaeb82a2447809c20753ed0b106b76652,Zero-shot NLI,zs_B_hipotesis,550,551,1,961,512,567.8,1133.4,2.061,CPU,False
+nli_beto,Recognai/bert-base-spanish-wwm-cased-xnli,e44f774ea40ee8202311d9e5448263f176e04796,Zero-shot NLI,zs_A_etiqueta,550,551,1,888,512,109.9,389.5,0.708,CPU,False
+nli_beto,Recognai/bert-base-spanish-wwm-cased-xnli,e44f774ea40ee8202311d9e5448263f176e04796,Zero-shot NLI,zs_B_hipotesis,550,551,1,888,512,109.9,380.9,0.693,CPU,False
+ner_beto,mrm8488/bert-spanish-cased-finetuned-ner,b11721d41d9e948da32fcdabeeef4fb0f3ebcdf7,NER,ner_simple,550,551,1,885,512,109.3,42.7,0.078,CPU,False
+ner_beto,mrm8488/bert-spanish-cased-finetuned-ner,b11721d41d9e948da32fcdabeeef4fb0f3ebcdf7,NER,ner_first,550,551,1,885,512,109.3,21.5,0.039,CPU,False
+ner_xlmr,MMG/xlm-roberta-large-ner-spanish,c1e225bd85b7ea6a706a131516df3046a63711c7,NER,ner_simple,550,551,1,961,512,558.9,122.2,0.222,CPU,False
+ner_xlmr,MMG/xlm-roberta-large-ner-spanish,c1e225bd85b7ea6a706a131516df3046a63711c7,NER,ner_first,550,551,1,961,512,558.9,67.6,0.123,CPU,False
+ner_wikineural,Babelscape/wikineural-multilingual-ner,bed6ee7a45d2827b6c90a4fd7983f0241ae0a5c1,NER,ner_simple,550,551,1,989,512,177.3,43.0,0.078,CPU,False
+ner_wikineural,Babelscape/wikineural-multilingual-ner,bed6ee7a45d2827b6c90a4fd7983f0241ae0a5c1,NER,ner_first,550,551,1,989,512,177.3,24.6,0.045,CPU,False

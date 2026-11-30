@@ -1,0 +1,147 @@
+forma,categoria,referente,tipo_alias
+aguilas doradas,club,CLU001,nombre
+equipo dorado,club,CLU001,apodo
+alianza valledupar,club,CLU002,nombre
+alianza fc,club,CLU002,nombre
+alianza petrolera,club,CLU002,historica
+america de cali,club,CLU003,nombre
+america,club,CLU003,nombre
+la mechita,club,CLU003,apodo
+diablos rojos,club,CLU003,apodo
+escarlatas,club,CLU003,apodo
+mechita,club,CLU003,derivada
+diablo rojo,club,CLU003,derivada
+escarlata,club,CLU003,derivada
+deportivo pasto,club,CLU004,nombre
+volcanicos,club,CLU004,apodo
+fuerza tricolor,club,CLU004,apodo
+volcanico,club,CLU004,derivada
+atletico bucaramanga,club,CLU005,nombre
+auriverde,club,CLU005,apodo
+bucaros,club,CLU005,apodo
+leopardos,club,CLU005,apodo
+leopardo,club,CLU005,derivada
+auriverdes,club,CLU005,derivada
+atletico nacional,club,CLU006,nombre
+nacional,club,CLU006,nombre
+verdolaga,club,CLU006,apodo
+verde paisa,club,CLU006,apodo
+maquina verde,club,CLU006,apodo
+rey de copas,club,CLU006,apodo
+puros criollos,club,CLU006,apodo
+verde de la montana,club,CLU006,apodo
+verdolagas,club,CLU006,derivada
+boyaca chico,club,CLU007,nombre
+ajedrezados,club,CLU007,apodo
+cucuta deportivo,club,CLU008,nombre
+motilones,club,CLU008,apodo
+rojinegros,club,CLU008,apodo
+furia motilona,club,CLU008,apodo
+doblemente glorioso,club,CLU008,apodo
+equipo fronterizo,club,CLU008,apodo
+motilon,club,CLU008,derivada
+rojinegro,club,CLU008,derivada
+deportivo cali,club,CLU009,nombre
+azucarero,club,CLU009,apodo
+verdiblanco,club,CLU009,apodo
+amenaza verde,club,CLU009,apodo
+azucareros,club,CLU009,derivada
+verdiblancos,club,CLU009,derivada
+independiente medellin,club,CLU010,nombre
+dim,club,CLU010,nombre
+poderoso de la montana,club,CLU010,apodo
+rojo de la montana,club,CLU010,apodo
+rey de corazones,club,CLU010,apodo
+poderoso,club,CLU010,derivada
+deportivo pereira,club,CLU011,nombre
+grande matecana,club,CLU011,apodo
+furia matecana,club,CLU011,apodo
+matecana,club,CLU011,derivada
+deportes tolima,club,CLU012,nombre
+pijaos,club,CLU012,apodo
+vinotinto y oro,club,CLU012,apodo
+pijao,club,CLU012,derivada
+vinotinto,club,CLU012,derivada
+fortaleza ceif,club,CLU013,nombre
+amix,club,CLU013,apodo
+independiente santa fe,club,CLU014,nombre
+santa fe,club,CLU014,nombre
+santafe,club,CLU014,nombre
+leon,club,CLU014,apodo
+cardenales,club,CLU014,apodo
+expreso rojo,club,CLU014,apodo
+rojo capitalino,club,CLU014,apodo
+primer campeon,club,CLU014,apodo
+albirrojos,club,CLU014,apodo
+cardenal,club,CLU014,derivada
+albirrojo,club,CLU014,derivada
+albi rojo,club,CLU014,derivada
+albi-rojo,club,CLU014,derivada
+internacional de bogota,club,CLU015,nombre
+la equidad,club,CLU015,historica
+equidad,club,CLU015,historica
+condores,club,CLU015,apodo
+jaguares de cordoba,club,CLU016,nombre
+jaguares,club,CLU016,nombre
+felinos,club,CLU016,apodo
+fieras del sinu,club,CLU016,apodo
+zenues,club,CLU016,apodo
+sabaneros,club,CLU016,apodo
+junior de barranquilla,club,CLU017,nombre
+junior fc,club,CLU017,nombre
+junior,club,CLU017,nombre
+tiburon,club,CLU017,apodo
+rojiblancos,club,CLU017,apodo
+curramberos,club,CLU017,apodo
+juju,club,CLU017,apodo
+tiburones,club,CLU017,derivada
+rojiblanco,club,CLU017,derivada
+llaneros fc,club,CLU018,nombre
+llaneros,club,CLU018,nombre
+millonarios,club,CLU019,nombre
+millos,club,CLU019,apodo
+embajadores,club,CLU019,apodo
+ballet azul,club,CLU019,apodo
+albiazul,club,CLU019,apodo
+famoso millos,club,CLU019,apodo
+embajador,club,CLU019,derivada
+albiazules,club,CLU019,derivada
+once caldas,club,CLU020,nombre
+once,club,CLU020,nombre
+blanco blanco,club,CLU020,apodo
+albos,club,CLU020,apodo
+blanco de la montana,club,CLU020,apodo
+pasto,club,CLU004,homonimo_con_articulo
+bucaramanga,club,CLU005,homonimo_con_articulo
+cucuta,club,CLU008,homonimo_con_articulo
+cali,club,CLU009,homonimo_con_articulo
+medellin,club,CLU010,homonimo_con_articulo
+pereira,club,CLU011,homonimo_con_articulo
+tolima,club,CLU012,homonimo_con_articulo
+rionegro,territorio,rionegro,ciudad
+valledupar,territorio,valledupar,ciudad
+cali,territorio,cali,ciudad
+pasto,territorio,pasto,ciudad
+bucaramanga,territorio,bucaramanga,ciudad
+medellin,territorio,medellin,ciudad
+tunja,territorio,tunja,ciudad
+cucuta,territorio,cucuta,ciudad
+pereira,territorio,pereira,ciudad
+ibague,territorio,ibague,ciudad
+bogota,territorio,bogota,ciudad
+monteria,territorio,monteria,ciudad
+barranquilla,territorio,barranquilla,ciudad
+villavicencio,territorio,villavicencio,ciudad
+manizales,territorio,manizales,ciudad
+antioquia,territorio,antioquia,departamento
+valle del cauca,territorio,valle del cauca,departamento
+narino,territorio,narino,departamento
+santander,territorio,santander,departamento
+norte de santander,territorio,norte de santander,departamento
+boyaca,territorio,boyaca,departamento
+risaralda,territorio,risaralda,departamento
+tolima,territorio,tolima,departamento
+cordoba,territorio,cordoba,departamento
+atlantico,territorio,atlantico,departamento
+caldas,territorio,caldas,departamento
+colombia,territorio,colombia,pais

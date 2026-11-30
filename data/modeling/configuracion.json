@@ -1,0 +1,380 @@
+{
+  "alcance": "inferencia con modelos preentrenados, sin entrenamiento ni ajuste fino",
+  "entrada": {
+    "n_canticos": 550,
+    "huella_sha256": "2996aa6ac108e460817c1cd7032c4aaf712bab1d89435cfd51e3c6514aaa094e",
+    "columna_texto": "texto_modelo"
+  },
+  "entorno": {
+    "python": "3.14.2",
+    "torch": "2.9.1",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.1",
+    "huggingface-hub": "0.36.0",
+    "safetensors": "0.6.2",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.16.3",
+    "numpy": "2.4.3",
+    "pandas": "3.0.1",
+    "matplotlib": "3.10.8",
+    "dispositivo": "CPU",
+    "hilos_cpu_torch": 5
+  },
+  "modelos": {
+    "sent_robertuito": {
+      "id": "pysentimiento/robertuito-sentiment-analysis",
+      "revision": "a2cc0f67ebd705c55191e25a05ba23d885fcc09b",
+      "tarea": "Sentimiento ternario",
+      "max_longitud": 128,
+      "formato_pesos": "model.safetensors"
+    },
+    "sent_xlmt": {
+      "id": "cardiffnlp/twitter-xlm-roberta-base-sentiment-multilingual",
+      "revision": "82107f4ccba672c9ab1eee538e727e462cad21de",
+      "tarea": "Sentimiento ternario",
+      "max_longitud": 512,
+      "formato_pesos": "pytorch_model.bin"
+    },
+    "emo_robertuito": {
+      "id": "pysentimiento/robertuito-emotion-analysis",
+      "revision": "bcd6835f4d1ab1a061bd7437c9d762623c8437ad",
+      "tarea": "Emociones especializadas",
+      "max_longitud": 128,
+      "formato_pesos": "pytorch_model.bin"
+    },
+    "emo_xlmt_es": {
+      "id": "daveni/twitter-xlm-roberta-emotion-es",
+      "revision": "ab57a1137b2eb1f6c90fc77b0a4c4ced7dbd4d60",
+      "tarea": "Emociones especializadas",
+      "max_longitud": 512,
+      "formato_pesos": "pytorch_model.bin"
+    },
+    "emo_goemotions": {
+      "id": "AnasAlokla/multilingual_go_emotions_V1.1",
+      "revision": "315b22654fb96b4a3ec0ba3d091f9b897e9f9c10",
+      "tarea": "Emociones especializadas",
+      "max_longitud": 512,
+      "formato_pesos": "model.safetensors"
+    },
+    "emo_tabularis": {
+      "id": "tabularisai/multilingual-emotion-classification",
+      "revision": "a2b9b4d9640c53e84ab7abdd2a66146d3dafb10c",
+      "tarea": "Emociones especializadas",
+      "max_longitud": 192,
+      "formato_pesos": "model.safetensors"
+    },
+    "nli_mdeberta": {
+      "id": "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7",
+      "revision": "b5113eb38ab63efdd7f280f8c144ea8b13f978ce",
+      "tarea": "Zero-shot NLI",
+      "max_longitud": 512,
+      "formato_pesos": "model.safetensors"
+    },
+    "nli_bgem3": {
+      "id": "MoritzLaurer/bge-m3-zeroshot-v2.0",
+      "revision": "9abf1c8aaeb82a2447809c20753ed0b106b76652",
+      "tarea": "Zero-shot NLI",
+      "max_longitud": 512,
+      "formato_pesos": "model.safetensors"
+    },
+    "nli_beto": {
+      "id": "Recognai/bert-base-spanish-wwm-cased-xnli",
+      "revision": "e44f774ea40ee8202311d9e5448263f176e04796",
+      "tarea": "Zero-shot NLI",
+      "max_longitud": 512,
+      "formato_pesos": "model.safetensors"
+    },
+    "ner_beto": {
+      "id": "mrm8488/bert-spanish-cased-finetuned-ner",
+      "revision": "b11721d41d9e948da32fcdabeeef4fb0f3ebcdf7",
+      "tarea": "NER",
+      "max_longitud": 512,
+      "formato_pesos": "pytorch_model.bin"
+    },
+    "ner_xlmr": {
+      "id": "MMG/xlm-roberta-large-ner-spanish",
+      "revision": "c1e225bd85b7ea6a706a131516df3046a63711c7",
+      "tarea": "NER",
+      "max_longitud": 512,
+      "formato_pesos": "model.safetensors"
+    },
+    "ner_wikineural": {
+      "id": "Babelscape/wikineural-multilingual-ner",
+      "revision": "bed6ee7a45d2827b6c90a4fd7983f0241ae0a5c1",
+      "tarea": "NER",
+      "max_longitud": 512,
+      "formato_pesos": "model.safetensors"
+    }
+  },
+  "agregacion_clasificadores": {
+    "sent_robertuito": "media_ponderada",
+    "sent_xlmt": "media_ponderada",
+    "emo_robertuito": "media_ponderada",
+    "emo_xlmt_es": "media_ponderada",
+    "emo_goemotions": "maximo",
+    "emo_tabularis": "maximo"
+  },
+  "umbrales_goemotions_ficha": {
+    "admiration": 0.15,
+    "amusement": 0.1,
+    "anger": 0.15,
+    "annoyance": 0.1,
+    "approval": 0.15,
+    "caring": 0.2,
+    "confusion": 0.25,
+    "curiosity": 0.1,
+    "desire": 0.3,
+    "disappointment": 0.4,
+    "disapproval": 0.1,
+    "disgust": 0.15,
+    "embarrassment": 0.45,
+    "excitement": 0.1,
+    "fear": 0.2,
+    "gratitude": 0.35,
+    "grief": 0.85,
+    "joy": 0.15,
+    "love": 0.25,
+    "nervousness": 0.7,
+    "optimism": 0.45,
+    "pride": 0.25,
+    "realization": 0.25,
+    "relief": 0.1,
+    "remorse": 0.2,
+    "sadness": 0.15,
+    "surprise": 0.6,
+    "neutral": 0.1
+  },
+  "zero_shot": {
+    "formulaciones": {
+      "A_etiqueta": {
+        "emocional:alegría": "Este cántico expresa alegría.",
+        "emocional:euforia": "Este cántico expresa euforia.",
+        "emocional:amor": "Este cántico expresa amor.",
+        "emocional:orgullo": "Este cántico expresa orgullo.",
+        "emocional:esperanza": "Este cántico expresa esperanza.",
+        "emocional:nostalgia": "Este cántico expresa nostalgia.",
+        "emocional:tristeza": "Este cántico expresa tristeza.",
+        "emocional:frustración": "Este cántico expresa frustración.",
+        "emocional:ira": "Este cántico expresa ira.",
+        "emocional:miedo": "Este cántico expresa miedo.",
+        "emocional:desprecio": "Este cántico expresa desprecio.",
+        "emocional:disgusto": "Este cántico expresa disgusto.",
+        "identidad:pertenencia": "Este cántico expresa pertenencia.",
+        "identidad:lealtad": "Este cántico expresa lealtad.",
+        "identidad:aguante": "Este cántico expresa aguante.",
+        "identidad:territorialidad": "Este cántico expresa territorialidad.",
+        "identidad:superioridad": "Este cántico expresa superioridad.",
+        "identidad:memoria colectiva": "Este cántico expresa memoria colectiva.",
+        "rival:rivalidad": "Este cántico expresa rivalidad.",
+        "rival:burla": "Este cántico expresa burla.",
+        "rival:provocación": "Este cántico expresa provocación.",
+        "rival:desprecio": "Este cántico expresa desprecio.",
+        "rival:humillación": "Este cántico expresa humillación.",
+        "rival:amenaza": "Este cántico expresa amenaza.",
+        "rival:hostilidad": "Este cántico expresa hostilidad.",
+        "funcion:alentar": "La función de este cántico es alentar.",
+        "funcion:celebrar": "La función de este cántico es celebrar.",
+        "funcion:reafirmar identidad": "La función de este cántico es reafirmar identidad.",
+        "funcion:recordar": "La función de este cántico es recordar.",
+        "funcion:provocar": "La función de este cántico es provocar.",
+        "funcion:intimidar": "La función de este cántico es intimidar.",
+        "funcion:insultar": "La función de este cántico es insultar.",
+        "funcion:reclamar": "La función de este cántico es reclamar."
+      },
+      "B_hipotesis": {
+        "emocional:alegría": "Este cántico expresa alegría o felicidad.",
+        "emocional:euforia": "Este cántico expresa euforia: una emoción desbordada y festiva.",
+        "emocional:amor": "Este cántico expresa amor o afecto hacia el equipo.",
+        "emocional:orgullo": "Este cántico expresa orgullo por el equipo o la hinchada.",
+        "emocional:esperanza": "Este cántico expresa esperanza en que el equipo gane o sea campeón.",
+        "emocional:nostalgia": "Este cántico expresa nostalgia por tiempos pasados del equipo.",
+        "emocional:tristeza": "Este cántico expresa tristeza o dolor.",
+        "emocional:frustración": "Este cántico expresa frustración o decepción.",
+        "emocional:ira": "Este cántico expresa ira o rabia.",
+        "emocional:miedo": "Este cántico expresa miedo o temor.",
+        "emocional:desprecio": "Este cántico expresa desprecio hacia otras personas.",
+        "emocional:disgusto": "Este cántico expresa asco o repugnancia.",
+        "identidad:pertenencia": "Este cántico expresa pertenencia a una comunidad o hinchada.",
+        "identidad:lealtad": "Este cántico expresa fidelidad al equipo independientemente de sus resultados.",
+        "identidad:aguante": "Este cántico destaca el aguante de la hinchada: resistir y acompañar al equipo en cualquier circunstancia.",
+        "identidad:territorialidad": "Este cántico reivindica una ciudad, una región o un barrio como propios.",
+        "identidad:superioridad": "Este cántico afirma que el equipo o la hinchada es superior a los demás.",
+        "identidad:memoria colectiva": "Este cántico recuerda la historia, los títulos o los ídolos del equipo.",
+        "rival:rivalidad": "Este cántico expresa rivalidad con otro equipo o su hinchada.",
+        "rival:burla": "Este cántico se burla de un rival o lo ridiculiza.",
+        "rival:provocación": "Este cántico busca provocar o desafiar a la hinchada rival.",
+        "rival:desprecio": "Este cántico expresa desprecio hacia el rival.",
+        "rival:humillación": "Este cántico busca humillar al rival.",
+        "rival:amenaza": "Este cántico contiene amenazas de violencia contra rivales u otras personas.",
+        "rival:hostilidad": "Este cántico expresa hostilidad o agresividad hacia otros.",
+        "funcion:alentar": "Este cántico alienta al equipo para que gane.",
+        "funcion:celebrar": "Este cántico celebra un triunfo, un gol o un título.",
+        "funcion:reafirmar identidad": "Este cántico reafirma la identidad de la hinchada.",
+        "funcion:recordar": "Este cántico recuerda hechos o personajes del pasado.",
+        "funcion:provocar": "El propósito de este cántico es provocar a los rivales.",
+        "funcion:intimidar": "Este cántico busca intimidar o atemorizar a los rivales.",
+        "funcion:insultar": "Este cántico insulta a alguien con groserías.",
+        "funcion:reclamar": "Este cántico reclama o exige algo a jugadores, directivos o autoridades."
+      }
+    },
+    "umbral": 0.5,
+    "seleccion": {
+      "modelo": "MoritzLaurer/bge-m3-zeroshot-v2.0",
+      "formulacion": "B_hipotesis",
+      "regla": "implicacion_vs_resto"
+    }
+  },
+  "baseline_seleccionado": "pysentimiento/robertuito-sentiment-analysis",
+  "emocion_especializada_seleccionada": "tabularisai/multilingual-emotion-classification",
+  "ner": {
+    "modelo": "mrm8488/bert-spanish-cased-finetuned-ner",
+    "estrategia": "first",
+    "umbral": 0.0,
+    "categorias_tipificacion": {
+      "club": "un club o equipo de fútbol",
+      "hinchada": "una hinchada o barra de aficionados",
+      "persona": "una persona, como un jugador, un técnico o un dirigente",
+      "territorio": "una ciudad, una región o un país",
+      "lugar": "un barrio, un estadio u otro lugar específico",
+      "autoridad": "la policía u otra autoridad",
+      "organizacion": "una organización o institución",
+      "animal_simbolo": "un animal, una mascota o un símbolo"
+    },
+    "umbral_tipificacion": 0.5,
+    "regla_tipificacion": "implicacion_vs_resto"
+  },
+  "marcadores_lexicos": {
+    "emocional:alegría": "\\b(?:alegria\\w*|fiesta\\w*|carnaval\\w*|feliz|felices|felicidad)\\b",
+    "emocional:euforia": "\\b(?:locura|loco|locos|descontrolad\\w*|delirio)\\b",
+    "emocional:amor": "\\b(?:amor|te amo|te quiero|quererte|amarte|enamorad\\w*|te adoro)\\b",
+    "emocional:orgullo": "\\b(?:orgull\\w*)\\b",
+    "emocional:esperanza": "\\b(?:vamos a ganar|hay que ganar|ilusion\\w*|esperanza|se viene)\\b",
+    "emocional:tristeza": "\\b(?:llor\\w*|llanto|lagrima\\w*|triste\\w*|dolor\\w*|sufr\\w*)\\b",
+    "identidad:lealtad": "\\b(?:no importa|no me importa|todas partes|en las buenas y en las malas|donde vayas|te sigo|te seguire|nunca te dejare|nunca te voy a dejar|hasta la muerte|hasta morir)\\b",
+    "identidad:aguante": "\\b(?:aguante|aguantar\\w*|huevo|huevos)\\b",
+    "identidad:territorialidad": "\\b(?:barrio\\w*|ciudad\\w*|calles|mi tierra|esta tierra|la capital)\\b",
+    "identidad:memoria colectiva": "\\b(?:recuerd\\w*|recordar\\w*|historia|memoria)\\b",
+    "rival:burla": "\\b(?:la b|a la b|descenso|descendi\\w*|el que no salta|no existe)\\b",
+    "rival:amenaza": "\\b(?:matar|matamos|mataron|mataremos|cuchill\\w*|punal\\w*|apunal\\w*|balas?|plomo|fierros?|pistolas?|machete\\w*)\\b",
+    "funcion:alentar": "\\b(?:alentar\\w*|aliento|alentando|alienta|alentamos)\\b",
+    "funcion:celebrar": "\\b(?:vuelta olimpica|festej\\w*|celebr\\w*|estrellas?|titulos?|copas?)\\b",
+    "funcion:recordar": "\\b(?:recuerd\\w*|recordar\\w*|historia|memoria)\\b",
+    "funcion:insultar": "\\b(?:puta|puto|putas|putos|hijueputa\\w*|marica|maricas|maricon\\w*|gonorrea\\w*|malparid\\w*|mierda|cagon|cagones|perra|perras|culo)\\b"
+  },
+  "diccionario": {
+    "formas": 146,
+    "revisiones_wikipedia": {
+      "CLU001": [
+        "Águilas Doradas",
+        175353136,
+        "2026-09-14"
+      ],
+      "CLU003": [
+        "América de Cali",
+        175453147,
+        "2026-09-20"
+      ],
+      "CLU004": [
+        "Deportivo Pasto",
+        175387746,
+        "2026-09-16"
+      ],
+      "CLU005": [
+        "Atlético Bucaramanga",
+        175482504,
+        "2026-09-22"
+      ],
+      "CLU006": [
+        "Atlético Nacional",
+        175446523,
+        "2026-09-20"
+      ],
+      "CLU007": [
+        "Boyacá Chicó",
+        175356926,
+        "2026-09-14"
+      ],
+      "CLU008": [
+        "Cúcuta Deportivo",
+        175348127,
+        "2026-09-14"
+      ],
+      "CLU009": [
+        "Deportivo Cali",
+        175418924,
+        "2026-09-18"
+      ],
+      "CLU010": [
+        "Deportivo Independiente Medellín",
+        175474487,
+        "2026-09-22"
+      ],
+      "CLU011": [
+        "Deportivo Pereira",
+        175387742,
+        "2026-09-16"
+      ],
+      "CLU012": [
+        "Deportes Tolima",
+        175199193,
+        "2026-09-04"
+      ],
+      "CLU013": [
+        "Fortaleza Fútbol Club",
+        175348092,
+        "2026-09-14"
+      ],
+      "CLU014": [
+        "Club Independiente Santa Fe",
+        175451042,
+        "2026-09-20"
+      ],
+      "CLU015": [
+        "Internacional de Bogotá",
+        175478862,
+        "2026-09-22"
+      ],
+      "CLU016": [
+        "Jaguares de Córdoba",
+        174779383,
+        "2026-08-09"
+      ],
+      "CLU017": [
+        "Junior de Barranquilla",
+        175387264,
+        "2026-09-16"
+      ],
+      "CLU019": [
+        "Millonarios Fútbol Club",
+        175475158,
+        "2026-09-22"
+      ],
+      "CLU020": [
+        "Once Caldas",
+        175345492,
+        "2026-09-14"
+      ]
+    }
+  },
+  "semilla": 2402,
+  "minilm": {
+    "id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "dimension": 384,
+    "max_seq_length": 128,
+    "max_tokens_contenido_por_fragmento": 126,
+    "agregacion": "media ponderada por subpalabras y normalizacion L2"
+  },
+  "huella_evidencia": {
+    "decisiones_similitud.csv": "d7fba7b88b563cd12af8bb8df9ae20ac829d7f489d21a5aa11d8f2d2c405d382",
+    "diccionario_referentes.csv": "5a1f7322c82888d42c751f090b04991d89bc4ae125e62c81a46250a9cd24745c",
+    "fichas_modelos.csv": "b3a6e72934bd1d5a7fb9c70cd835b25be6f921150f5ebab9e31563788dc0ca69",
+    "minilm.npy": "48b10e9c2656af8cc76114178315b889fdc495bb361f5b9b30dbc914194a260b",
+    "ner.csv.gz": "c086c45f00bfa360182e3ca9835b29e0cfdb94321d104d5bea9bb0464ada493b",
+    "procedencia_apodos.csv": "07a43eeeae6d6d6b38aa10bb46c09d9cc9b80f4653fa8a02747be94dee4efdc4",
+    "puntuaciones.npz": "79f2e54e019580fd3508d2e912a078760ba3b85773621da214cfa5d42e1d045d",
+    "registro_inferencia.csv": "725b0aa961bf47b91eb5ae657bad00eabf0d66d415d8401209a6dd02c9850a31",
+    "tipificacion.csv.gz": "61b84671629df4f7915e732aac060c0f8b62c7f3479d20667f6e8bd1270aa7d0",
+    "tokenizacion_minilm.csv": "35b06fb732ec7429fe4a5b89e4db9bfd5375e911e2db031892db2adc2a53bf59"
+  }
+}
