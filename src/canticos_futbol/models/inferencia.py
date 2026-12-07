@@ -27,11 +27,23 @@ ETIQUETAS_ES = {
 }
 
 
-def cargar_modelo(clave, dispositivo):
+class TextoNoTokenizable(ValueError):
+    """El tokenizador no encontró subpalabras en el texto."""
+
+
+class LimiteFragmentos(ValueError):
+    """La solicitud supera el trabajo permitido por inferencia."""
+
+
+def cargar_modelo(clave, dispositivo, *, solo_local=False):
     from transformers import AutoModelForSequenceClassification, AutoModelForTokenClassification, AutoTokenizer
 
     ficha = CONFIG["modelos"][clave]
-    parametros = {"revision": ficha["revision"], "trust_remote_code": False}
+    parametros = {
+        "revision": ficha["revision"],
+        "trust_remote_code": False,
+        "local_files_only": solo_local,
+    }
     tokenizador = AutoTokenizer.from_pretrained(ficha["id"], use_fast=True, **parametros)
     if not tokenizador.is_fast:
         raise ValueError(f"{clave}: se necesita un tokenizador con desplazamientos.")
@@ -59,7 +71,7 @@ def fragmentar_por_versos(texto, tokenizador, limite):
     )["offset_mapping"]
     n = len(desplazamientos)
     if n == 0:
-        raise ValueError("Texto sin subpalabras.")
+        raise TextoNoTokenizable("Texto sin subpalabras.")
     if n <= limite:
         return [(0, len(texto), n)]
     frontera = [False] + [
@@ -160,10 +172,12 @@ def nli_pares(modelo, tokenizador, longitud, premisas, hipotesis, lote):
     return _predecir(modelo, tokenizador, codificados, longitud, lote, convertir)
 
 
-def zero_shot(modelo, tokenizador, longitud, textos, hipotesis, lote):
+def zero_shot(modelo, tokenizador, longitud, textos, hipotesis, lote, *, max_fragmentos=None):
     max_hipotesis = max(len(ids) for ids in tokenizador(list(hipotesis.values()), add_special_tokens=False)["input_ids"])
     limite = longitud - tokenizador.num_special_tokens_to_add(pair=True) - max_hipotesis
     fragmentos = fragmentar(textos, tokenizador, limite)
+    if max_fragmentos is not None and len(fragmentos) > max_fragmentos:
+        raise LimiteFragmentos("Se superó el máximo de fragmentos por solicitud.")
     premisas = [textos.iloc[pos][a:b] for pos, a, b, _ in fragmentos]
     etiquetas = list(hipotesis)
     puntuaciones = nli_pares(modelo, tokenizador, longitud,
