@@ -1,0 +1,22 @@
+services:
+  inferencia:
+    build:
+      context: .
+      target: servicio
+    image: canticos-bge:local
+    ports:
+      - "127.0.0.1:${TDSP_PUERTO_LOCAL:-8080}:8080"
+    environment:
+      TDSP_API_KEY: "${TDSP_API_KEY:?Defina TDSP_API_KEY en el entorno}"
+      TDSP_TORCH_THREADS: "${TDSP_TORCH_THREADS:-4}"
+      TDSP_LOTE_PARES: "${TDSP_LOTE_PARES:-16}"
+    cpus: 4
+    mem_limit: 8g
+    read_only: true
+    tmpfs:
+      - /tmp:size=128m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    stop_grace_period: 12s

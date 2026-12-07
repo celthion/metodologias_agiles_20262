@@ -19,6 +19,16 @@ El proyecto estudia los referentes, sentimientos y emociones en letras públicas
 | Manuela Zapata Jiménez | Ingeniera de datos |
 | Federico Viviescas Ramirez | Ingeniero en ML |
 
+## Entregables de la fase 4
+
+**Despliegue · 17 de diciembre de 2026.** La entrega prepara el servicio de BGE-M3 zero-shot con las 33 etiquetas de emoción, identidad, rivalidad y función. Incluye una imagen OCI, verificación local y una ruta opcional para una futura puesta en producción.
+
+| Entregable | Qué encontrará el lector |
+| --- | --- |
+| [Código de despliegue](Dockerfile) y [Compose](compose.yaml) | Entorno en contenedor, revisión del modelo fijada y ejecución local. |
+| [Guía de despliegue](docs/deployment/deploymentdoc.md) | Contrato de la API, configuración, uso, pruebas y reversión. |
+| [Infraestructura](docs/deployment/infrastructure.md) | Arquitectura portable, referencia en Cloud Run, accesos, costos y mantenimiento. |
+
 ## Entregables de la fase 3
 
 **Modelamiento y extracción de características · 10 de diciembre de 2026.** Se aplicaron 19 decisiones de similitud y se analizaron **550 cánticos de 17 clubes**. El flujo seleccionado integra BGE-M3 para cuatro dimensiones discursivas, BETO para entidades, RoBERTuito para polaridad y Tabularis para emociones especializadas.

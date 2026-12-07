@@ -1,0 +1,11 @@
+**
+!Dockerfile
+!poetry.lock
+!pyproject.toml
+!data/modeling/configuracion.json
+!deployment/torch-cpu.txt
+!scripts/deployment/preparar_modelo.py
+!src/canticos_futbol/__init__.py
+!src/canticos_futbol/models/configuracion.py
+!src/canticos_futbol/models/inferencia.py
+!src/canticos_futbol/deployment/*.py
