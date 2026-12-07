@@ -1,0 +1,155 @@
+{
+  "fecha_local": "2026-12-07",
+  "alcance": "Ejecución local en CPU. El adaptador de Cloud Run se verificó con planes y un ejecutable simulado.",
+  "modelo": {
+    "modelo": "MoritzLaurer/bge-m3-zeroshot-v2.0",
+    "formulacion": "B_hipotesis",
+    "regla": "implicacion_vs_resto",
+    "revision": "9abf1c8aaeb82a2447809c20753ed0b106b76652",
+    "ventana": 512,
+    "agregacion": "maximo",
+    "umbral": 0.5,
+    "etiquetas": 33,
+    "sha256_hipotesis": "42a3b30eff66e19f7793f70f19e0e99641f3173a6cde2428dec6b9ba79b5e0f0"
+  },
+  "pruebas_contrato": {
+    "resultado": "5 de 5",
+    "cobertura": [
+      "clave requerida al arrancar",
+      "acceso a rutas protegidas",
+      "esquema y orden",
+      "validación y límites",
+      "saturación y salud concurrente"
+    ]
+  },
+  "integridad": {
+    "archivos_revision_verificados_sha256": 6,
+    "poetry_lock": "verificado",
+    "dependencias_locales": "pip check correcto"
+  },
+  "ejecucion_macos": {
+    "host": "Apple M3 Pro, macOS 26.7.3 arm64",
+    "python": "3.12.12",
+    "hilos_torch": 4,
+    "inicio_motor_s": 6.959,
+    "paridad": {
+      "modelo": "MoritzLaurer/bge-m3-zeroshot-v2.0",
+      "revision": "9abf1c8aaeb82a2447809c20753ed0b106b76652",
+      "ids": [
+        "CAN0160",
+        "CAN0549",
+        "CAN0018"
+      ],
+      "fragmentos": [
+        1,
+        1,
+        2
+      ],
+      "comparaciones_por_lote": 99,
+      "delta_maximo": 2.2053718567449643e-06,
+      "tolerancia": 0.0001,
+      "duraciones_s": [
+        25.819,
+        26.408,
+        27.202
+      ],
+      "mediana_s": 26.408
+    }
+  },
+  "ejecucion_oci_arm64": {
+    "entorno": "Docker 27.4.0 en Colima arm64, VM con 4 vCPU y 8 GiB, Compose 2.39.1",
+    "usuario": "10001:10001",
+    "id_imagen_local": "sha256:3dd3980fb078180bed6ec71c0069b796073e10756509120e032abe3c829a70c0",
+    "imagen_bytes_sin_comprimir": 2195943082,
+    "inicio_motor_s": 4.858,
+    "pico_cgroup_bytes": 3799990272,
+    "paridad": {
+      "modelo": "MoritzLaurer/bge-m3-zeroshot-v2.0",
+      "revision": "9abf1c8aaeb82a2447809c20753ed0b106b76652",
+      "ids": [
+        "CAN0160",
+        "CAN0549",
+        "CAN0018"
+      ],
+      "fragmentos": [
+        1,
+        1,
+        2
+      ],
+      "comparaciones_por_lote": 99,
+      "delta_maximo": 5.960464477594574e-06,
+      "tolerancia": 0.0001,
+      "duraciones_s": [
+        88.437,
+        91.51,
+        85.493
+      ],
+      "mediana_s": 88.437
+    },
+    "sin_red": {
+      "modo_docker": "none",
+      "raiz_solo_lectura": true,
+      "sin_clave_http": 401,
+      "exceso_fragmentos_http": 413,
+      "inferencia_http": 200,
+      "etiquetas": 33,
+      "duracion_letra_corta_s": 2.468
+    }
+  },
+  "ejecucion_oci_amd64": {
+    "entorno": "Linux amd64 emulado con Rosetta en Colima arm64, 4 vCPU y 8 GiB",
+    "usuario": "10001:10001",
+    "id_imagen_local": "sha256:9ccd36e766562e06b455fbafb8fd38c5ef6bb594d65c740761e000237f09e747",
+    "imagen_bytes_sin_comprimir": 2433356958,
+    "inicio_motor_s": 8.878,
+    "pico_cgroup_bytes_paridad": 4148752384,
+    "paridad": {
+      "modelo": "MoritzLaurer/bge-m3-zeroshot-v2.0",
+      "revision": "9abf1c8aaeb82a2447809c20753ed0b106b76652",
+      "ids": [
+        "CAN0160",
+        "CAN0549",
+        "CAN0018"
+      ],
+      "fragmentos": [
+        1,
+        1,
+        2
+      ],
+      "comparaciones_por_lote": 99,
+      "delta_maximo": 3.814697265625e-06,
+      "tolerancia": 0.0001,
+      "duraciones_s": [
+        164.711
+      ],
+      "mediana_s": 164.711
+    },
+    "sin_red": {
+      "modo_docker": "none",
+      "raiz_solo_lectura": true,
+      "sin_clave_http": 401,
+      "inferencia_http": 200,
+      "etiquetas": 33,
+      "etiquetas_por_dimension": {
+        "emocional": 12,
+        "identidad": 6,
+        "rival": 7,
+        "funcion": 8
+      },
+      "duracion_letra_corta_s": 4.740
+    },
+    "intento_previo": "Con QEMU en la misma VM arm64, el proceso comenzó a inicializar el modelo y no llegó a disponibilizarse en la ventana de prueba."
+  },
+  "plan_cloud_run": {
+    "gcloud": "581.0.0",
+    "verificaciones": [
+      "sintaxis Bash",
+      "generación local de planes de primera instalación y actualización",
+      "rechazo de imagen sin digest",
+      "rechazo de versión de secreto no fijada",
+      "con gcloud simulado: primera instalación, rechazo de servicio existente o falta de acceso y actualización sin mover tráfico"
+    ],
+    "recursos_provisionados": 0
+  },
+  "nota_entorno": "La construcción usó resolución explícita de los dominios públicos de PyPI en la VM de prueba y mantuvo TLS. Los ID de imagen son locales. Las mediciones, incluidas las de emulación, corresponden al equipo de prueba."
+}
