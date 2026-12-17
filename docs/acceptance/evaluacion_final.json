@@ -1,0 +1,356 @@
+{
+  "alcance": "Evaluación descriptiva sobre inferencias fijadas. Los marcadores y el diccionario son referencias indirectas.",
+  "modelo": {
+    "modelo": "MoritzLaurer/bge-m3-zeroshot-v2.0",
+    "formulacion": "B_hipotesis",
+    "regla": "implicacion_vs_resto",
+    "revision": "9abf1c8aaeb82a2447809c20753ed0b106b76652",
+    "ventana": 512,
+    "agregacion": "maximo",
+    "umbral": 0.5,
+    "etiquetas": 33,
+    "sha256_hipotesis": "42a3b30eff66e19f7793f70f19e0e99641f3173a6cde2428dec6b9ba79b5e0f0"
+  },
+  "integridad": {
+    "letras": 550,
+    "clubes": 17,
+    "huella_textos_sha256": "2996aa6ac108e460817c1cd7032c4aaf712bab1d89435cfd51e3c6514aaa094e",
+    "letras_con_salida_nli": 550,
+    "letras_procesadas_ner": 550,
+    "letras_enlazadas_catalogo": 550,
+    "puntuaciones": 18150,
+    "configuraciones_registradas": 18
+  },
+  "seleccion_nli": {
+    "ranking": [
+      {
+        "clave": "nli_bgem3",
+        "formulacion": "B_hipotesis",
+        "regla": "implicacion_vs_resto",
+        "auc_lexica_media": 0.7663108378405431,
+        "marcadores_evaluables": 16,
+        "etiquetas_informativas": 33,
+        "saturadas": 0,
+        "casi_vacias": 0,
+        "rango_medio": 3.1666666666666665
+      },
+      {
+        "clave": "nli_bgem3",
+        "formulacion": "A_etiqueta",
+        "regla": "implicacion_vs_resto",
+        "auc_lexica_media": 0.7886817029144946,
+        "marcadores_evaluables": 16,
+        "etiquetas_informativas": 33,
+        "saturadas": 0,
+        "casi_vacias": 0,
+        "rango_medio": 3.1666666666666665
+      },
+      {
+        "clave": "nli_mdeberta",
+        "formulacion": "A_etiqueta",
+        "regla": "implicacion_vs_resto",
+        "auc_lexica_media": 0.7756589375760929,
+        "marcadores_evaluables": 16,
+        "etiquetas_informativas": 30,
+        "saturadas": 3,
+        "casi_vacias": 0,
+        "rango_medio": 4.0
+      },
+      {
+        "clave": "nli_mdeberta",
+        "formulacion": "A_etiqueta",
+        "regla": "implicacion_vs_contradiccion",
+        "auc_lexica_media": 0.7590502698574186,
+        "marcadores_evaluables": 16,
+        "etiquetas_informativas": 23,
+        "saturadas": 10,
+        "casi_vacias": 0,
+        "rango_medio": 5.0
+      },
+      {
+        "clave": "nli_mdeberta",
+        "formulacion": "B_hipotesis",
+        "regla": "implicacion_vs_resto",
+        "auc_lexica_media": 0.7378821970537623,
+        "marcadores_evaluables": 16,
+        "etiquetas_informativas": 31,
+        "saturadas": 2,
+        "casi_vacias": 0,
+        "rango_medio": 5.333333333333333
+      },
+      {
+        "clave": "nli_mdeberta",
+        "formulacion": "B_hipotesis",
+        "regla": "implicacion_vs_contradiccion",
+        "auc_lexica_media": 0.7185526961947388,
+        "marcadores_evaluables": 16,
+        "etiquetas_informativas": 24,
+        "saturadas": 9,
+        "casi_vacias": 0,
+        "rango_medio": 5.666666666666667
+      },
+      {
+        "clave": "nli_beto",
+        "formulacion": "B_hipotesis",
+        "regla": "implicacion_vs_contradiccion",
+        "auc_lexica_media": 0.6789466811211508,
+        "marcadores_evaluables": 16,
+        "etiquetas_informativas": 33,
+        "saturadas": 0,
+        "casi_vacias": 0,
+        "rango_medio": 6.5
+      },
+      {
+        "clave": "nli_beto",
+        "formulacion": "A_etiqueta",
+        "regla": "implicacion_vs_resto",
+        "auc_lexica_media": 0.6970824328263495,
+        "marcadores_evaluables": 16,
+        "etiquetas_informativas": 33,
+        "saturadas": 0,
+        "casi_vacias": 0,
+        "rango_medio": 6.5
+      },
+      {
+        "clave": "nli_beto",
+        "formulacion": "A_etiqueta",
+        "regla": "implicacion_vs_contradiccion",
+        "auc_lexica_media": 0.690371357923048,
+        "marcadores_evaluables": 16,
+        "etiquetas_informativas": 32,
+        "saturadas": 1,
+        "casi_vacias": 0,
+        "rango_medio": 6.666666666666667
+      },
+      {
+        "clave": "nli_beto",
+        "formulacion": "B_hipotesis",
+        "regla": "implicacion_vs_resto",
+        "auc_lexica_media": 0.6766268267093082,
+        "marcadores_evaluables": 16,
+        "etiquetas_informativas": 25,
+        "saturadas": 0,
+        "casi_vacias": 8,
+        "rango_medio": 9.0
+      }
+    ],
+    "ganadoras_al_omitir_un_criterio": {
+      "auc_lexica_media": [
+        "nli_bgem3",
+        "B_hipotesis",
+        "implicacion_vs_resto"
+      ],
+      "acuerdo_intermodelo_rho": [
+        "nli_bgem3",
+        "A_etiqueta",
+        "implicacion_vs_resto"
+      ],
+      "etiquetas_informativas": [
+        "nli_mdeberta",
+        "A_etiqueta",
+        "implicacion_vs_resto"
+      ]
+    }
+  },
+  "perfil_afectivo": {
+    "mediana_activas": 11.0,
+    "perfiles_distintos": 499,
+    "sin_activaciones": 7,
+    "prevalencia": {
+      "emocional:amor": 0.7163636363636363,
+      "identidad:pertenencia": 0.7036363636363636,
+      "funcion:reafirmar identidad": 0.6854545454545454,
+      "emocional:orgullo": 0.6054545454545455,
+      "funcion:reclamar": 0.5872727272727273,
+      "funcion:alentar": 0.5454545454545454,
+      "emocional:esperanza": 0.4672727272727273,
+      "identidad:aguante": 0.4636363636363636,
+      "emocional:alegría": 0.4636363636363636,
+      "funcion:celebrar": 0.42727272727272725,
+      "rival:hostilidad": 0.41454545454545455,
+      "rival:rivalidad": 0.37636363636363634,
+      "emocional:disgusto": 0.3618181818181818,
+      "funcion:insultar": 0.3618181818181818,
+      "emocional:ira": 0.3490909090909091,
+      "rival:provocación": 0.32181818181818184,
+      "rival:desprecio": 0.3181818181818182,
+      "funcion:provocar": 0.31636363636363635,
+      "identidad:lealtad": 0.3109090909090909,
+      "emocional:euforia": 0.28363636363636363,
+      "emocional:desprecio": 0.2636363636363636,
+      "rival:burla": 0.18727272727272729,
+      "identidad:memoria colectiva": 0.17636363636363636,
+      "emocional:frustración": 0.17272727272727273,
+      "funcion:recordar": 0.1618181818181818,
+      "rival:humillación": 0.15272727272727274,
+      "identidad:territorialidad": 0.12,
+      "rival:amenaza": 0.11090909090909092,
+      "identidad:superioridad": 0.10909090909090909,
+      "emocional:tristeza": 0.09818181818181818,
+      "emocional:nostalgia": 0.05818181818181818,
+      "emocional:miedo": 0.04181818181818182,
+      "funcion:intimidar": 0.02
+    },
+    "sensibilidad_umbral": [
+      {
+        "umbral": 0.3,
+        "etiquetas_media": 13.54,
+        "sin_etiquetas": 1,
+        "kendall_frente_a_0_5": 0.8576865535959977
+      },
+      {
+        "umbral": 0.4,
+        "etiquetas_media": 12.054545454545455,
+        "sin_etiquetas": 3,
+        "kendall_frente_a_0_5": 0.9420707002156875
+      },
+      {
+        "umbral": 0.5,
+        "etiquetas_media": 10.752727272727272,
+        "sin_etiquetas": 7,
+        "kendall_frente_a_0_5": 1.0
+      },
+      {
+        "umbral": 0.6,
+        "etiquetas_media": 9.465454545454545,
+        "sin_etiquetas": 12,
+        "kendall_frente_a_0_5": 0.9619771863117871
+      },
+      {
+        "umbral": 0.7,
+        "etiquetas_media": 8.072727272727272,
+        "sin_etiquetas": 26,
+        "kendall_frente_a_0_5": 0.9191250592409691
+      }
+    ]
+  },
+  "comparacion_linea_base": {
+    "remuestras_solicitadas": 2000,
+    "remuestras_validas": 2000,
+    "detalle": [
+      {
+        "marcador": "funcion:insultar",
+        "con": 86,
+        "sin": 464,
+        "auc_bge_m3": 0.8650511226944667,
+        "auc_robertuito": 0.8430984362469928,
+        "delta_bge_menos_robertuito": 0.021952686447473946,
+        "ic_95_delta_por_club": [
+          -0.03899191970386986,
+          0.06045474703291287
+        ]
+      },
+      {
+        "marcador": "emocional:amor",
+        "con": 122,
+        "sin": 428,
+        "auc_bge_m3": 0.8478627240692508,
+        "auc_robertuito": 0.6847518002144936,
+        "delta_bge_menos_robertuito": 0.16311092385475723,
+        "ic_95_delta_por_club": [
+          0.10962841899243121,
+          0.22264523013584722
+        ]
+      },
+      {
+        "marcador": "emocional:alegría",
+        "con": 131,
+        "sin": 419,
+        "auc_bge_m3": 0.7828344477035472,
+        "auc_robertuito": 0.6173185884239101,
+        "delta_bge_menos_robertuito": 0.16551585927963708,
+        "ic_95_delta_por_club": [
+          0.11324117827039078,
+          0.2080756882119731
+        ]
+      }
+    ],
+    "auc_media_bge_m3": 0.8319160981557548,
+    "auc_media_robertuito": 0.7150562749617988,
+    "delta_auc_media": 0.11685982319395609,
+    "ic_95_delta_medio_por_club": [
+      0.08688024960433186,
+      0.14137998791260656
+    ]
+  },
+  "coexistencia_por_polaridad": {
+    "negativo": {
+      "letras": 72,
+      "afecto_propio": 55,
+      "antagonismo": 65,
+      "ambos": 49
+    },
+    "neutral": {
+      "letras": 82,
+      "afecto_propio": 54,
+      "antagonismo": 57,
+      "ambos": 43
+    },
+    "positivo": {
+      "letras": 396,
+      "afecto_propio": 376,
+      "antagonismo": 183,
+      "ambos": 174
+    }
+  },
+  "euforia_por_region": {
+    "Andina": {
+      "letras": 437,
+      "activas": 120,
+      "clubes": 11,
+      "micro": 0.2745995423340961,
+      "macro_por_club": 0.29257960608663935
+    },
+    "Caribe": {
+      "letras": 36,
+      "activas": 20,
+      "clubes": 3,
+      "micro": 0.5555555555555556,
+      "macro_por_club": 0.27777777777777773
+    },
+    "Pacífica": {
+      "letras": 77,
+      "activas": 16,
+      "clubes": 3,
+      "micro": 0.2077922077922078,
+      "macro_por_club": 0.2131708870839306
+    }
+  },
+  "entidades": {
+    "menciones": 800,
+    "letras_con_menciones": 309,
+    "menciones_enlazadas": 330,
+    "cortan_palabra": 1,
+    "solapamiento_diccionario": {
+      "club": {
+        "menciones": 778,
+        "recuperadas": 271
+      },
+      "territorio": {
+        "menciones": 114,
+        "recuperadas": 57
+      }
+    }
+  },
+  "paridad_http": {
+    "modelo": "MoritzLaurer/bge-m3-zeroshot-v2.0",
+    "revision": "9abf1c8aaeb82a2447809c20753ed0b106b76652",
+    "ids": [
+      "CAN0160",
+      "CAN0549",
+      "CAN0018"
+    ],
+    "fragmentos": [
+      1,
+      1,
+      2
+    ],
+    "comparaciones_por_lote": 99,
+    "delta_maximo": 2.2053718567449643e-06,
+    "tolerancia": 0.0001,
+    "duraciones_s": [
+      25.461
+    ],
+    "mediana_s": 25.461
+  }
+}
